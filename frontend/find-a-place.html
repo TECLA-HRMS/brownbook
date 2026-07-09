@@ -171,10 +171,13 @@
 
     <!-- RIGHT/CENTER PANELS (RESULTS & MAP) -->
     <div class="results-pane">
-      <div class="results-header">
-        <h1 style="font-size:1.3rem; font-family:var(--font-sans); font-weight:800; color:var(--color-brand-brown);">Real listings. Real students.</h1>
-        <button class="btn btn-outline" id="mobile-map-toggle" style="padding: 6px 12px; font-size:0.8rem; display:inline-flex; align-items:center; gap:4px;">
-          <i data-lucide="map" style="width:14px;"></i> Toggle Map
+      <div class="results-header" style="background:#fff; border-bottom:1px solid #E5E7EB; padding:24px; padding-bottom:20px;">
+        <div>
+          <h1 style="font-size:1.6rem; font-family:var(--font-sans); font-weight:800; color:#1E1B18; letter-spacing:-0.03em; margin:0;">Real listings. <span style="color:#AC8567; font-family:var(--font-display); font-style:italic; font-weight:600;">Real students.</span></h1>
+          <p style="color:#6B7280; font-size:0.85rem; margin-top:4px; font-weight:500;">Showing hand-picked housing options near your campus.</p>
+        </div>
+        <button class="btn btn-outline" id="mobile-map-toggle" style="padding: 8px 16px; font-size:0.85rem; font-weight:600; display:inline-flex; align-items:center; gap:8px; border-radius:12px; border-color:#E5E0D8;">
+          <i data-lucide="map" style="width:16px;"></i> View Map
         </button>
       </div>
 
@@ -224,14 +227,6 @@
       if (mapBtn && mapPane) {
         mapBtn.addEventListener("click", function() {
           mapPane.classList.toggle("active-view");
-          if (mapPane.classList.contains("active-view")) {
-            mapPane.style.display = "block";
-            mapPane.style.width = "100%";
-            mapPane.style.zIndex = "10";
-          } else {
-            mapPane.style.display = "";
-            mapPane.style.width = "";
-          }
         });
       }
     });

@@ -18,72 +18,81 @@
 <body>
   <div id="header-root"></div>
 
-  <main class="container section" style="max-width: 800px;">
+  <main class="container section" style="max-width: 900px; padding: 60px 20px 80px;">
     
-    <div style="text-align: center; margin-bottom: var(--space-xl);">
-      <h1 style="font-size: 2.5rem;">How would you like to <span class="brand-accent-italic">post</span>?</h1>
-      <p style="margin-top:8px;">Select the listing type that fits your current search. Scams are avoided through verification.</p>
+    <!-- Header -->
+    <div style="text-align: center; margin-bottom: 64px;">
+      <h1 style="font-size: 3rem; font-weight:800; color:#1E1B18; letter-spacing:-0.03em;">How would you like to <span style="font-family:var(--font-display); font-style:italic; color:#AC8567; font-weight:600;">post?</span></h1>
+      <p style="color:#6B7280; font-size:1rem; max-width:500px; margin:16px auto 0;">Select the listing type that fits your current search. We verify all student accounts to keep the community safe.</p>
     </div>
 
     <!-- Student Posting Options -->
-    <div style="margin-bottom: var(--space-xl);">
-      <h2 style="font-family: var(--font-sans); font-size:1.1rem; font-weight:700; color:var(--color-brand-brown); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:var(--space-md); text-align:center;">Students Options (Verified Account Required)</h2>
+    <div style="margin-bottom: 72px;">
+      <div style="display:flex; align-items:center; justify-content:center; gap:12px; margin-bottom:32px;">
+        <div style="height:1px; background:#E5E7EB; flex:1; max-width:60px;"></div>
+        <h2 style="font-size:0.8rem; font-weight:700; color:#9CA3AF; text-transform:uppercase; letter-spacing:0.08em; margin:0;">Student Options <span style="color:#059669; font-weight:800;">(Verified)</span></h2>
+        <div style="height:1px; background:#E5E7EB; flex:1; max-width:60px;"></div>
+      </div>
       
-      <div class="grid grid-3">
+      <div class="grid grid-3" style="gap:24px;">
         <!-- Option 1: Room available -->
-        <div class="testimonial-card" style="display:flex; flex-direction:column; justify-content:space-between; height:100%; border-color:var(--color-border-soft);">
+        <div class="mesh-card">
           <div>
-            <div style="width:40px; height:40px; background-color:rgba(92, 58, 33, 0.1); border-radius:50%; display:flex; align-items:center; justify-content:center; color:var(--color-brand-brown); margin-bottom:12px;">
-              <i data-lucide="door-open"></i>
+            <div class="mesh-icon-wrapper">
+              <i data-lucide="door-open" style="width:24px; height:24px;"></i>
             </div>
-            <h3 style="font-family:var(--font-sans); font-size:1.1rem; font-weight:700; color:var(--color-text-near-black); margin-bottom:6px;">Room Available</h3>
-            <p style="font-size:0.85rem; margin-bottom:12px;">I have a spare room in my flat and am looking for an Indian roommate to take it over.</p>
+            <h3>Room Available</h3>
+            <p>I have a spare room in my flat and am looking for an Indian roommate to take it over.</p>
           </div>
-          <a href="post-room-form.html" class="btn btn-primary" style="width:100%; font-size:0.8rem; padding:8px;">Select Room</a>
+          <a href="post-room-form.html" class="mesh-btn">Select Room <i data-lucide="arrow-right" style="width:16px;"></i></a>
         </div>
 
         <!-- Option 2: Looking for roommate -->
-        <div class="testimonial-card" style="display:flex; flex-direction:column; justify-content:space-between; height:100%; border-color:var(--color-border-soft);">
+        <div class="mesh-card">
           <div>
-            <div style="width:40px; height:40px; background-color:rgba(201, 154, 61, 0.1); border-radius:50%; display:flex; align-items:center; justify-content:center; color:var(--color-accent-gold); margin-bottom:12px;">
-              <i data-lucide="users"></i>
+            <div class="mesh-icon-wrapper">
+              <i data-lucide="users" style="width:24px; height:24px;"></i>
             </div>
-            <h3 style="font-family:var(--font-sans); font-size:1.1rem; font-weight:700; color:var(--color-text-near-black); margin-bottom:6px;">Looking for Room</h3>
-            <p style="font-size:0.85rem; margin-bottom:12px;">I am moving to campus and need to find roommates to find and share a place with.</p>
+            <h3>Looking for Room</h3>
+            <p>I am moving to campus and need to find roommates to find and share a place with.</p>
           </div>
-          <a href="post-roommate-form.html" class="btn btn-primary" style="width:100%; font-size:0.8rem; padding:8px;">Select Search</a>
+          <a href="post-roommate-form.html" class="mesh-btn">Select Search <i data-lucide="arrow-right" style="width:16px;"></i></a>
         </div>
 
         <!-- Option 3: Lease Together -->
-        <div class="testimonial-card" style="display:flex; flex-direction:column; justify-content:space-between; height:100%; border-color:var(--color-border-soft);">
+        <div class="mesh-card">
           <div>
-            <div style="width:40px; height:40px; background-color:rgba(46, 125, 70, 0.1); border-radius:50%; display:flex; align-items:center; justify-content:center; color:var(--color-success-green); margin-bottom:12px;">
-              <i data-lucide="key"></i>
+            <div class="mesh-icon-wrapper">
+              <i data-lucide="key" style="width:24px; height:24px;"></i>
             </div>
-            <h3 style="font-family:var(--font-sans); font-size:1.1rem; font-weight:700; color:var(--color-text-near-black); margin-bottom:6px;">Lease Together</h3>
-            <p style="font-size:0.85rem; margin-bottom:12px;">I have shortlisted an apartment and want to pool with students to sign a lease.</p>
+            <h3>Lease Together</h3>
+            <p>I have shortlisted an apartment and want to pool with students to sign a lease.</p>
           </div>
-          <a href="post-lease-form.html" class="btn btn-primary" style="width:100%; font-size:0.8rem; padding:8px;">Select Lease</a>
+          <a href="post-lease-form.html" class="mesh-btn">Select Lease <i data-lucide="arrow-right" style="width:16px;"></i></a>
         </div>
       </div>
     </div>
 
     <!-- Landlord / Non-student Options -->
-    <div style="border-top:1px solid var(--color-border-soft); padding-top:var(--space-xl);">
-      <h2 style="font-family: var(--font-sans); font-size:1.1rem; font-weight:700; color:var(--color-text-muted); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:var(--space-md); text-align:center;">General / Landlord Options</h2>
+    <div>
+      <div style="display:flex; align-items:center; justify-content:center; gap:12px; margin-bottom:24px;">
+        <div style="height:1px; background:#E5E7EB; flex:1; max-width:60px;"></div>
+        <h2 style="font-size:0.75rem; font-weight:700; color:#9CA3AF; text-transform:uppercase; letter-spacing:0.08em; margin:0;">Property Owners</h2>
+        <div style="height:1px; background:#E5E7EB; flex:1; max-width:60px;"></div>
+      </div>
       
-      <div style="max-width: 500px; margin: 0 auto;">
-        <div class="testimonial-card" style="display:flex; align-items:center; justify-content:space-between; gap:16px; border-color:var(--color-border-soft);">
-          <div style="display:flex; gap:12px; align-items:flex-start;">
-            <div style="width:40px; height:40px; background-color:rgba(36,26,18,0.08); border-radius:50%; display:flex; align-items:center; justify-content:center; color:var(--color-brand-brown); flex-shrink:0;">
-              <i data-lucide="building"></i>
+      <div style="max-width: 600px; margin: 0 auto;">
+        <div style="background:#FAFAF9; border:1px solid #E5E7EB; border-radius:20px; padding:24px 32px; display:flex; align-items:center; justify-content:space-between; gap:20px; transition:all 0.2s;" onmouseover="this.style.borderColor='#AC8567';this.style.background='#fff'" onmouseout="this.style.borderColor='#E5E7EB';this.style.background='#FAFAF9'">
+          <div style="display:flex; gap:16px; align-items:center;">
+            <div style="width:48px; height:48px; background:#F3F4F6; border:1px solid #E5E7EB; border-radius:12px; display:flex; align-items:center; justify-content:center; color:#6B7280; flex-shrink:0;">
+              <i data-lucide="building" style="width:20px;"></i>
             </div>
             <div>
-              <h3 style="font-family:var(--font-sans); font-size:1.1rem; font-weight:700; color:var(--color-text-near-black); margin-bottom:4px;">Landlord Listing</h3>
-              <p style="font-size:0.85rem;">I am a landlord, property owner, or broker listing a property for students.</p>
+              <h3 style="font-size:1.1rem; font-weight:700; color:#1E1B18; margin-bottom:2px;">Landlord or Broker</h3>
+              <p style="font-size:0.85rem; color:#6B7280; margin:0;">List a property to our verified student network.</p>
             </div>
           </div>
-          <a href="post-landlord-form.html" class="btn btn-outline" style="font-size:0.8rem; padding:8px 16px;">Post Property</a>
+          <a href="post-landlord-form.html" class="btn btn-outline" style="font-size:0.85rem; font-weight:600; padding:10px 20px; border-radius:10px; flex-shrink:0;">Post Property</a>
         </div>
       </div>
     </div>

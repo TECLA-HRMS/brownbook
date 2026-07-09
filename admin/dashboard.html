@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -17,49 +17,141 @@
     <div id="admin-sidebar-root"></div>
     <main class="admin-main">
       <div id="admin-topbar-root"></div>
-      <div class="admin-content">
-        <h1 style="margin-bottom:var(--space-md);">System Overview</h1>
-        <div class="admin-stats-grid">
-          <div class="stat-widget">
-            <div>
-              <div class="stat-label">Total Users</div>
-              <div class="stat-number">482</div>
-            </div>
-            <div class="stat-icon"><i data-lucide="users"></i></div>
-          </div>
-          <div class="stat-widget">
-            <div>
-              <div class="stat-label">Active Listings</div>
-              <div class="stat-number">84</div>
-            </div>
-            <div class="stat-icon"><i data-lucide="home"></i></div>
-          </div>
-          <div class="stat-widget">
-            <div>
-              <div class="stat-label">Verified Ratio</div>
-              <div class="stat-number">92%</div>
-            </div>
-            <div class="stat-icon"><i data-lucide="shield-check"></i></div>
-          </div>
-          <div class="stat-widget">
-            <div>
-              <div class="stat-label">Universities</div>
-              <div class="stat-number">5</div>
-            </div>
-            <div class="stat-icon"><i data-lucide="graduation-cap"></i></div>
-          </div>
+      <div class="admin-content" style="background:#F4F4F5; padding: 40px; min-height: 100vh;">
+        
+        <style>
+          .premium-stat {
+            background: #fff;
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border: 1px solid rgba(0,0,0,0.02);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s;
+          }
+          .premium-stat:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+          }
+          .premium-stat-icon {
+            width: 56px; height: 56px;
+            border-radius: 16px;
+            display: flex; align-items: center; justify-content: center;
+          }
+          .premium-panel {
+            background: #fff;
+            border-radius: 24px;
+            padding: 32px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+            border: 1px solid rgba(0,0,0,0.02);
+          }
+          @media (max-width: 900px) {
+            .admin-panels-grid { grid-template-columns: 1fr !important; }
+            .admin-content { padding: 20px !important; }
+          }
+        </style>
+
+        <!-- Hero Header -->
+        <div style="background: linear-gradient(135deg, #1E1B18 0%, #3a2b1f 100%); border-radius: 24px; padding: 40px; color: white; margin-bottom: 40px; position: relative; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.15);">
+          <div style="position:absolute; top:-50%; right:-10%; width:50%; height:200%; background:radial-gradient(circle, rgba(172,133,103,0.3) 0%, transparent 60%); pointer-events:none;"></div>
+          <h1 style="font-family: var(--font-display); font-size: 2.4rem; font-weight: 800; margin-bottom: 8px; position: relative; z-index: 1;">System Overview</h1>
+          <p style="color: rgba(255,255,255,0.7); font-size: 1.1rem; position: relative; z-index: 1;">Welcome back, Admin. Here's what's happening today.</p>
         </div>
-        <div class="grid grid-2">
-          <div class="comp-section" style="background-color:white; border-color:var(--color-border-soft);">
-            <h2 style="font-family:var(--font-sans); font-size:1.1rem; font-weight:700; margin-bottom:16px;">Audit Activity Log</h2>
-            <ul class="activity-stream" id="activity-logs-list"></ul>
+
+        <!-- Stats Grid -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; margin-bottom: 40px;">
+          
+          <div class="premium-stat">
+            <div>
+              <div style="font-size: 0.85rem; color: #6B7280; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px;">Total Users</div>
+              <div style="font-size: 2.5rem; font-weight: 800; color: #1E1B18; font-family: var(--font-display); line-height: 1;">482</div>
+            </div>
+            <div class="premium-stat-icon" style="background: rgba(59, 130, 246, 0.1); color: #3B82F6;">
+              <i data-lucide="users" style="width:28px; height:28px;"></i>
+            </div>
           </div>
-          <div class="comp-section" style="background-color:white; border-color:var(--color-border-soft);">
-            <h2 style="font-family:var(--font-sans); font-size:1.1rem; font-weight:700; margin-bottom:16px;">Quick Actions Check</h2>
-            <div style="display:flex; flex-direction:column; gap:12px;">
-              <a href="users-all.html" class="btn btn-outline" style="text-align:left; justify-content:flex-start;"><i data-lucide="shield-alert"></i> Review Student Verifications (2 pending)</a>
-              <a href="listings-all.html" class="btn btn-outline" style="text-align:left; justify-content:flex-start;"><i data-lucide="alert-triangle"></i> Reported Content Queue (1 reported)</a>
-              <a href="university-form.html" class="btn btn-primary" style="text-align:left; justify-content:flex-start;"><i data-lucide="plus"></i> Add New University Guide</a>
+
+          <div class="premium-stat">
+            <div>
+              <div style="font-size: 0.85rem; color: #6B7280; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px;">Active Listings</div>
+              <div style="font-size: 2.5rem; font-weight: 800; color: #1E1B18; font-family: var(--font-display); line-height: 1;">84</div>
+            </div>
+            <div class="premium-stat-icon" style="background: rgba(16, 185, 129, 0.1); color: #10B981;">
+              <i data-lucide="home" style="width:28px; height:28px;"></i>
+            </div>
+          </div>
+
+          <div class="premium-stat">
+            <div>
+              <div style="font-size: 0.85rem; color: #6B7280; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px;">Verified Ratio</div>
+              <div style="font-size: 2.5rem; font-weight: 800; color: #1E1B18; font-family: var(--font-display); line-height: 1;">92%</div>
+            </div>
+            <div class="premium-stat-icon" style="background: rgba(139, 92, 246, 0.1); color: #8B5CF6;">
+              <i data-lucide="shield-check" style="width:28px; height:28px;"></i>
+            </div>
+          </div>
+
+          <div class="premium-stat">
+            <div>
+              <div style="font-size: 0.85rem; color: #6B7280; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px;">Universities</div>
+              <div style="font-size: 2.5rem; font-weight: 800; color: #1E1B18; font-family: var(--font-display); line-height: 1;">5</div>
+            </div>
+            <div class="premium-stat-icon" style="background: rgba(245, 158, 11, 0.1); color: #F59E0B;">
+              <i data-lucide="graduation-cap" style="width:28px; height:28px;"></i>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="admin-panels-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px;">
+          <!-- Left Panel -->
+          <div class="premium-panel">
+            <h2 style="font-family:var(--font-display); font-size:1.4rem; font-weight:800; color: #1E1B18; margin-bottom:24px; display:flex; align-items:center; gap:8px;">
+              <i data-lucide="activity" style="color:#AC8567;"></i> Audit Activity Log
+            </h2>
+            <!-- Existing logic injects here -->
+            <ul class="activity-stream" id="activity-logs-list" style="margin:0; padding:0;"></ul>
+          </div>
+
+          <!-- Right Panel -->
+          <div class="premium-panel">
+            <h2 style="font-family:var(--font-display); font-size:1.4rem; font-weight:800; color: #1E1B18; margin-bottom:24px; display:flex; align-items:center; gap:8px;">
+              <i data-lucide="zap" style="color:#AC8567;"></i> Quick Actions
+            </h2>
+            <div style="display:flex; flex-direction:column; gap:16px;">
+              
+              <a href="users-all.html" style="display:flex; align-items:center; justify-content:space-between; padding: 16px 20px; background: #F9FAFB; border-radius: 16px; text-decoration:none; color: #1E1B18; font-weight:600; transition:all 0.2s; border:1px solid #E5E7EB;" onmouseover="this.style.background='#fff'; this.style.borderColor='#AC8567'; this.style.boxShadow='0 4px 12px rgba(172,133,103,0.1)'" onmouseout="this.style.background='#F9FAFB'; this.style.borderColor='#E5E7EB'; this.style.boxShadow='none'">
+                <div style="display:flex; align-items:center; gap:12px;">
+                  <div style="width:36px; height:36px; border-radius:10px; background:rgba(239, 68, 68, 0.1); color:#EF4444; display:flex; align-items:center; justify-content:center;">
+                    <i data-lucide="shield-alert" style="width:18px;"></i>
+                  </div>
+                  Review Verifications
+                </div>
+                <span style="background:#EF4444; color:#fff; font-size:0.75rem; padding:4px 10px; border-radius:20px;">2 Pending</span>
+              </a>
+
+              <a href="listings-all.html" style="display:flex; align-items:center; justify-content:space-between; padding: 16px 20px; background: #F9FAFB; border-radius: 16px; text-decoration:none; color: #1E1B18; font-weight:600; transition:all 0.2s; border:1px solid #E5E7EB;" onmouseover="this.style.background='#fff'; this.style.borderColor='#AC8567'; this.style.boxShadow='0 4px 12px rgba(172,133,103,0.1)'" onmouseout="this.style.background='#F9FAFB'; this.style.borderColor='#E5E7EB'; this.style.boxShadow='none'">
+                <div style="display:flex; align-items:center; gap:12px;">
+                  <div style="width:36px; height:36px; border-radius:10px; background:rgba(245, 158, 11, 0.1); color:#F59E0B; display:flex; align-items:center; justify-content:center;">
+                    <i data-lucide="alert-triangle" style="width:18px;"></i>
+                  </div>
+                  Reported Content
+                </div>
+                <span style="background:#F59E0B; color:#fff; font-size:0.75rem; padding:4px 10px; border-radius:20px;">1 Reported</span>
+              </a>
+
+              <a href="university-form.html" style="display:flex; align-items:center; justify-content:space-between; padding: 16px 20px; background: #1E1B18; border-radius: 16px; text-decoration:none; color: #fff; font-weight:600; transition:all 0.2s; box-shadow:0 4px 12px rgba(0,0,0,0.1);" onmouseover="this.style.background='#AC8567'; this.style.transform='translateY(-2px)'" onmouseout="this.style.background='#1E1B18'; this.style.transform='translateY(0)'">
+                <div style="display:flex; align-items:center; gap:12px;">
+                  <div style="width:36px; height:36px; border-radius:10px; background:rgba(255, 255, 255, 0.1); color:#fff; display:flex; align-items:center; justify-content:center;">
+                    <i data-lucide="plus" style="width:18px;"></i>
+                  </div>
+                  Add University Guide
+                </div>
+                <i data-lucide="arrow-right" style="width:18px;"></i>
+              </a>
+              
             </div>
           </div>
         </div>

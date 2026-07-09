@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -14,23 +14,85 @@
 </head>
 <body>
   <div id="header-root"></div>
-  <main class="container section" style="max-width:800px;">
-    <h1>Post roommate <span class="brand-accent-italic">profile</span></h1>
-    <form class="comp-section" style="margin-top:20px; border-color:var(--color-border-soft);" id="roommate-form">
-      <div class="form-group">
-        <label class="form-label" for="rm-title">Posting Title</label>
-        <input type="text" id="rm-title" class="form-control" value="Northeastern Grad student seeking shared room in Mission Hill" required>
+  <main class="container section" style="max-width:1000px; padding-top:40px; padding-bottom:80px;">
+    
+    <div style="margin-bottom:40px; text-align:center;">
+      <span style="display:inline-block; padding:6px 16px; background:#FDF8F3; border:1px solid #E5E0D8; border-radius:20px; font-size:0.75rem; font-weight:700; color:#AC8567; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:16px;"><i data-lucide="users" style="width:14px; display:inline-block; vertical-align:middle; margin-right:4px;"></i> Roommate Search</span>
+      <h1 style="font-size:2.8rem; font-weight:800; color:#1E1B18; letter-spacing:-0.03em; margin-bottom:12px;">Create your roommate <span style="font-family:var(--font-display); font-style:italic; color:#AC8567; font-weight:600;">profile</span></h1>
+      <p style="color:#6B7280; font-size:1.05rem; max-width:600px; margin:0 auto;">Tell the community what you're looking for. Other students will be able to message you directly to team up.</p>
+    </div>
+
+    <div style="display:grid; grid-template-columns: 1fr 340px; gap:40px; align-items:start;">
+      <!-- Form Column -->
+      <div style="background:#fff; border:1px solid #E5E7EB; border-radius:24px; padding:40px; box-shadow:0 12px 40px -12px rgba(0,0,0,0.05);">
+        <form id="roommate-form">
+          
+          <div class="form-group" style="margin-bottom:28px;">
+            <label class="form-label" for="rm-title" style="font-weight:700; color:#1E1B18; margin-bottom:8px; display:block;">Posting Title <span style="color:#EF4444;">*</span></label>
+            <div style="position:relative;">
+              <div style="position:absolute; left:16px; top:50%; transform:translateY(-50%); color:#9CA3AF;">
+                <i data-lucide="type" style="width:18px;"></i>
+              </div>
+              <input type="text" id="rm-title" class="form-control" value="Northeastern Grad student seeking shared room in Mission Hill" required style="padding-left:44px; border-radius:12px; border:1px solid #E5E7EB; height:52px; background:#F9FAFB; transition:all 0.2s;" onfocus="this.style.background='#fff'; this.style.borderColor='#AC8567'; this.style.boxShadow='0 0 0 3px rgba(172,133,103,0.1)'" onblur="this.style.background='#F9FAFB'; this.style.borderColor='#E5E7EB'; this.style.boxShadow='none'">
+            </div>
+            <p style="font-size:0.75rem; color:#6B7280; margin-top:6px;">Make it catchy! Mention your university and preferred area.</p>
+          </div>
+          
+          <div class="form-group" style="margin-bottom:28px;">
+            <label class="form-label" for="rm-budget" style="font-weight:700; color:#1E1B18; margin-bottom:8px; display:block;">Max Monthly Budget <span style="color:#EF4444;">*</span></label>
+            <div style="position:relative;">
+              <div style="position:absolute; left:16px; top:50%; transform:translateY(-50%); color:#9CA3AF;">
+                <span style="font-weight:700; font-size:1.1rem; color:#1E1B18;">$</span>
+              </div>
+              <input type="number" id="rm-budget" class="form-control" value="800" required style="padding-left:36px; border-radius:12px; border:1px solid #E5E7EB; height:52px; background:#F9FAFB; transition:all 0.2s; width:100%;" onfocus="this.style.background='#fff'; this.style.borderColor='#AC8567'; this.style.boxShadow='0 0 0 3px rgba(172,133,103,0.1)'" onblur="this.style.background='#F9FAFB'; this.style.borderColor='#E5E7EB'; this.style.boxShadow='none'">
+            </div>
+          </div>
+          
+          <div class="form-group" style="margin-bottom:32px;">
+            <label class="form-label" for="rm-desc" style="font-weight:700; color:#1E1B18; margin-bottom:8px; display:block;">About Me & Preferences <span style="color:#EF4444;">*</span></label>
+            <textarea id="rm-desc" class="form-control" rows="5" required style="border-radius:12px; border:1px solid #E5E7EB; background:#F9FAFB; padding:16px; transition:all 0.2s; line-height:1.6;" onfocus="this.style.background='#fff'; this.style.borderColor='#AC8567'; this.style.boxShadow='0 0 0 3px rgba(172,133,103,0.1)'" onblur="this.style.background='#F9FAFB'; this.style.borderColor='#E5E7EB'; this.style.boxShadow='none'">Hey, I am an incoming graduate student looking for flatmates to search for an apartment in Boston. I would prefer vegetarian flatmates who like keeping common spaces clean.</textarea>
+          </div>
+          
+          <div style="padding-top:24px; border-top:1px solid #F3F4F6;">
+            <button type="submit" class="btn" style="width:100%; background:#1E1B18; color:#fff; height:56px; border-radius:14px; font-weight:700; font-size:1.05rem; display:flex; align-items:center; justify-content:center; gap:8px; transition:all 0.3s ease; box-shadow:0 8px 20px -6px rgba(0,0,0,0.3);" onmouseover="this.style.background='#AC8567'; this.style.transform='translateY(-2px)'" onmouseout="this.style.background='#1E1B18'; this.style.transform='translateY(0)'">
+              Post Profile <i data-lucide="arrow-right" style="width:18px;"></i>
+            </button>
+          </div>
+        </form>
       </div>
-      <div class="form-group">
-        <label class="form-label" for="rm-budget">Max Budget Rent Limit (USD)</label>
-        <input type="number" id="rm-budget" class="form-control" value="800" required>
+
+      <!-- Tips Column -->
+      <div style="background:linear-gradient(145deg, #FDF8F3, #F9F1EA); border:1px solid #E5E0D8; border-radius:24px; padding:32px;">
+        <div style="width:48px; height:48px; background:#fff; border-radius:12px; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 12px rgba(172,133,103,0.15); margin-bottom:24px;">
+          <i data-lucide="lightbulb" style="color:#F59E0B; fill:rgba(245,158,11,0.2); width:24px;"></i>
+        </div>
+        <h3 style="font-size:1.25rem; font-weight:800; color:#1E1B18; margin-bottom:16px;">Tips for a great profile</h3>
+        
+        <ul style="list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:20px;">
+          <li style="display:flex; gap:12px; align-items:flex-start;">
+            <i data-lucide="check-circle-2" style="width:18px; color:#059669; flex-shrink:0; margin-top:2px;"></i>
+            <div>
+              <strong style="display:block; color:#1E1B18; font-size:0.9rem; margin-bottom:2px;">Be specific about diet</strong>
+              <span style="color:#6B7280; font-size:0.85rem; line-height:1.4;">State clearly if you strictly require a veg or non-veg household.</span>
+            </div>
+          </li>
+          <li style="display:flex; gap:12px; align-items:flex-start;">
+            <i data-lucide="check-circle-2" style="width:18px; color:#059669; flex-shrink:0; margin-top:2px;"></i>
+            <div>
+              <strong style="display:block; color:#1E1B18; font-size:0.9rem; margin-bottom:2px;">Mention your move-in date</strong>
+              <span style="color:#6B7280; font-size:0.85rem; line-height:1.4;">Helps you match with students flying in around the same time.</span>
+            </div>
+          </li>
+          <li style="display:flex; gap:12px; align-items:flex-start;">
+            <i data-lucide="check-circle-2" style="width:18px; color:#059669; flex-shrink:0; margin-top:2px;"></i>
+            <div>
+              <strong style="display:block; color:#1E1B18; font-size:0.9rem; margin-bottom:2px;">Set a realistic budget</strong>
+              <span style="color:#6B7280; font-size:0.85rem; line-height:1.4;">Ensure your budget accounts for utilities and internet, not just base rent.</span>
+            </div>
+          </li>
+        </ul>
       </div>
-      <div class="form-group">
-        <label class="form-label" for="rm-desc">Description</label>
-        <textarea id="rm-desc" class="form-control" rows="4" required>Hey, I am an incoming graduate student looking for flatmates to search for an apartment in Boston. I would prefer vegetarian flatmates.</textarea>
-      </div>
-      <button type="submit" class="btn btn-primary" style="width:100%; margin-top:20px;">Submit Roommate Search</button>
-    </form>
+    </div>
   </main>
   <div id="footer-root"></div>
   <script src="../assets/js/data.js"></script>

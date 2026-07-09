@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -18,8 +18,18 @@
     <div class="auth-card">
       <div class="auth-header">
         <div class="auth-logo">Brownbook<span>Housing</span></div>
-        <p>Welcome back! Sign in to match with roommates.</p>
+        <p id="login-subtitle">Welcome back! Sign in to match with roommates.</p>
       </div>
+
+      <!-- Dynamic redirect notice injected by JS below -->
+      <div id="login-notice" style="display:none; background:linear-gradient(135deg,#fef3c7,#fde68a); border:1px solid #f59e0b; border-radius:10px; padding:12px 16px; margin-bottom:16px; display:none; align-items:flex-start; gap:10px;">
+        <span style="font-size:1.2rem;">🔒</span>
+        <div style="font-size:0.875rem; color:#92400e;">
+          <strong>Login required</strong><br>
+          <span id="login-notice-text">Sign in to view the full Campus Guide with rent maps, safety scores, and neighborhood data.</span>
+        </div>
+      </div>
+
       <form id="login-form">
         <div class="form-group">
           <label class="form-label" for="login-email">Email Address</label>
@@ -45,14 +55,38 @@
   <script src="../assets/js/main.js"></script>
   <script src="../assets/js/nav.js"></script>
   <script>
+    // Read redirect target from query param (e.g., login.html?redirect=university-details.html?id=neu)
+    const urlParams  = new URLSearchParams(window.location.search);
+    const redirectTo = urlParams.get("redirect") || "index.html";
+
+    // Show contextual notice if arriving from a campus guide link
+    if (urlParams.get("redirect")) {
+      const notice   = document.getElementById("login-notice");
+      const subtitle = document.getElementById("login-subtitle");
+      if (notice)   { notice.style.display = "flex"; }
+      if (subtitle) { subtitle.textContent = "Sign in to unlock the full Campus Guide."; }
+    }
+
     document.getElementById("login-form").addEventListener("submit", function(e) {
       e.preventDefault();
-      const btn = this.querySelector('button[type="submit"]');
+      const email = document.getElementById("login-email").value.trim();
+      const btn   = this.querySelector('button[type="submit"]');
       btn.classList.add("btn-loading");
+
       setTimeout(() => {
         btn.classList.remove("btn-loading");
+
+        // Persist a mock session – main.js reads this to render the correct header
+        if (window.loginUser) {
+          window.loginUser({
+            name:   email.split("@")[0].replace(/[._]/g, " ").replace(/\b\w/g, c => c.toUpperCase()),
+            email:  email,
+            avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80"
+          });
+        }
+
         if (window.showToast) window.showToast("Signed in successfully!", "success");
-        window.location.href = "index.html";
+        setTimeout(() => { window.location.href = redirectTo; }, 600);
       }, 1000);
     });
   </script>

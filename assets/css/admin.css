@@ -4,8 +4,13 @@
 
 .admin-layout {
   display: flex;
-  min-height: 100vh;
+  height: 100vh;
+  overflow: hidden;
   background-color: var(--color-bg-cream-1);
+}
+
+#admin-sidebar-root, #admin-topbar-root {
+  display: contents;
 }
 
 /* Sidebar navigation */
@@ -46,6 +51,12 @@
   list-style: none;
   padding: var(--space-md) 0;
   overflow-y: auto;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none;  /* IE and Edge */
+}
+
+.admin-menu::-webkit-scrollbar {
+  display: none; /* Chrome, Safari and Opera */
 }
 
 .admin-menu-item {

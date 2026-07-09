@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -14,19 +14,75 @@
 </head>
 <body>
   <div id="header-root"></div>
-  <main class="container section" style="max-width:800px;">
-    <h1>Create <span class="brand-accent-italic">Lease Group</span></h1>
-    <form class="comp-section" style="margin-top:20px; border-color:var(--color-border-soft);" id="lease-form">
-      <div class="form-group">
-        <label class="form-label" for="l-title">Listing Group Title</label>
-        <input type="text" id="l-title" class="form-control" value="Hemenway St 3-BHK Lease Pool - Need 2 Roommates" required>
+  <main class="container section" style="max-width:1000px; padding-top:40px; padding-bottom:80px;">
+    
+    <div style="margin-bottom:40px; text-align:center;">
+      <span style="display:inline-block; padding:6px 16px; background:#FDF8F3; border:1px solid #E5E0D8; border-radius:20px; font-size:0.75rem; font-weight:700; color:#AC8567; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:16px;"><i data-lucide="key" style="width:14px; display:inline-block; vertical-align:middle; margin-right:4px;"></i> Lease Pool</span>
+      <h1 style="font-size:2.8rem; font-weight:800; color:#1E1B18; letter-spacing:-0.03em; margin-bottom:12px;">Create <span style="font-family:var(--font-display); font-style:italic; color:#AC8567; font-weight:600;">Lease Group</span></h1>
+      <p style="color:#6B7280; font-size:1.05rem; max-width:600px; margin:0 auto;">Found a great apartment but need roommates to co-sign the lease? Post it here to form a lease pool.</p>
+    </div>
+
+    <div style="display:grid; grid-template-columns: 1fr 340px; gap:40px; align-items:start;">
+      <!-- Form Column -->
+      <div style="background:#fff; border:1px solid #E5E7EB; border-radius:24px; padding:40px; box-shadow:0 12px 40px -12px rgba(0,0,0,0.05);">
+        <form id="lease-form">
+          
+          <div class="form-group" style="margin-bottom:28px;">
+            <label class="form-label" for="l-title" style="font-weight:700; color:#1E1B18; margin-bottom:8px; display:block;">Listing Group Title <span style="color:#EF4444;">*</span></label>
+            <div style="position:relative;">
+              <div style="position:absolute; left:16px; top:50%; transform:translateY(-50%); color:#9CA3AF;">
+                <i data-lucide="type" style="width:18px;"></i>
+              </div>
+              <input type="text" id="l-title" class="form-control" value="Hemenway St 3-BHK Lease Pool - Need 2 Roommates" required style="padding-left:44px; border-radius:12px; border:1px solid #E5E7EB; height:52px; background:#F9FAFB; transition:all 0.2s; width:100%;" onfocus="this.style.background='#fff'; this.style.borderColor='#AC8567'; this.style.boxShadow='0 0 0 3px rgba(172,133,103,0.1)'" onblur="this.style.background='#F9FAFB'; this.style.borderColor='#E5E7EB'; this.style.boxShadow='none'">
+            </div>
+            <p style="font-size:0.75rem; color:#6B7280; margin-top:6px;">Clearly state how many roommates you need.</p>
+          </div>
+          
+          <div class="form-group" style="margin-bottom:32px;">
+            <label class="form-label" for="l-desc" style="font-weight:700; color:#1E1B18; margin-bottom:8px; display:block;">Short description of unit <span style="color:#EF4444;">*</span></label>
+            <textarea id="l-desc" class="form-control" rows="5" required style="border-radius:12px; border:1px solid #E5E7EB; background:#F9FAFB; padding:16px; transition:all 0.2s; line-height:1.6;" onfocus="this.style.background='#fff'; this.style.borderColor='#AC8567'; this.style.boxShadow='0 0 0 3px rgba(172,133,103,0.1)'" onblur="this.style.background='#F9FAFB'; this.style.borderColor='#E5E7EB'; this.style.boxShadow='none'">I have locked in a beautiful duplex brownstone with a broker. I need 2 student roommates to co-sign the lease next week.</textarea>
+          </div>
+          
+          <div style="padding-top:24px; border-top:1px solid #F3F4F6;">
+            <button type="submit" class="btn" style="width:100%; background:#1E1B18; color:#fff; height:56px; border-radius:14px; font-weight:700; font-size:1.05rem; display:flex; align-items:center; justify-content:center; gap:8px; transition:all 0.3s ease; box-shadow:0 8px 20px -6px rgba(0,0,0,0.3);" onmouseover="this.style.background='#AC8567'; this.style.transform='translateY(-2px)'" onmouseout="this.style.background='#1E1B18'; this.style.transform='translateY(0)'">
+              Publish Lease Pool <i data-lucide="arrow-right" style="width:18px;"></i>
+            </button>
+          </div>
+        </form>
       </div>
-      <div class="form-group">
-        <label class="form-label" for="l-desc">Short description of unit</label>
-        <textarea id="l-desc" class="form-control" rows="4" required>I have locked in a beautiful duplex brownstone with a broker. I need 2 student roommates to co-sign the lease next week.</textarea>
+
+      <!-- Tips Column -->
+      <div style="background:linear-gradient(145deg, #FDF8F3, #F9F1EA); border:1px solid #E5E0D8; border-radius:24px; padding:32px;">
+        <div style="width:48px; height:48px; background:#fff; border-radius:12px; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 12px rgba(172,133,103,0.15); margin-bottom:24px;">
+          <i data-lucide="lightbulb" style="color:#F59E0B; fill:rgba(245,158,11,0.2); width:24px;"></i>
+        </div>
+        <h3 style="font-size:1.25rem; font-weight:800; color:#1E1B18; margin-bottom:16px;">Tips for lease groups</h3>
+        
+        <ul style="list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:20px;">
+          <li style="display:flex; gap:12px; align-items:flex-start;">
+            <i data-lucide="check-circle-2" style="width:18px; color:#059669; flex-shrink:0; margin-top:2px;"></i>
+            <div>
+              <strong style="display:block; color:#1E1B18; font-size:0.9rem; margin-bottom:2px;">Mention broker fees</strong>
+              <span style="color:#6B7280; font-size:0.85rem; line-height:1.4;">Be transparent if students joining the pool will need to split broker fees.</span>
+            </div>
+          </li>
+          <li style="display:flex; gap:12px; align-items:flex-start;">
+            <i data-lucide="check-circle-2" style="width:18px; color:#059669; flex-shrink:0; margin-top:2px;"></i>
+            <div>
+              <strong style="display:block; color:#1E1B18; font-size:0.9rem; margin-bottom:2px;">Total upfront costs</strong>
+              <span style="color:#6B7280; font-size:0.85rem; line-height:1.4;">Let others know if the landlord requires First, Last, and Security deposits.</span>
+            </div>
+          </li>
+          <li style="display:flex; gap:12px; align-items:flex-start;">
+            <i data-lucide="check-circle-2" style="width:18px; color:#059669; flex-shrink:0; margin-top:2px;"></i>
+            <div>
+              <strong style="display:block; color:#1E1B18; font-size:0.9rem; margin-bottom:2px;">Lease signing timeline</strong>
+              <span style="color:#6B7280; font-size:0.85rem; line-height:1.4;">State when you intend to finalize and sign the paperwork with the landlord.</span>
+            </div>
+          </li>
+        </ul>
       </div>
-      <button type="submit" class="btn btn-primary" style="width:100%; margin-top:20px;">Publish Lease Pool</button>
-    </form>
+    </div>
   </main>
   <div id="footer-root"></div>
   <script src="../assets/js/data.js"></script>

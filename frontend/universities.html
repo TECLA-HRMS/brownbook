@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -50,19 +50,39 @@
           return true;
         });
 
-        grid.innerHTML = filtered.map(uni => 
+        grid.innerHTML = filtered.map(uni => `
           <div class="uni-card">
-            <img src="" alt="" class="uni-card-img">
+            <div class="uni-card-img-wrapper">
+              <img src="${uni.image}" alt="${uni.name}" class="uni-card-img">
+              <div class="uni-card-badge"><i data-lucide="map-pin" style="width:12px;height:12px;"></i> ${uni.city}, ${uni.state}</div>
+            </div>
             <div class="uni-card-content">
-              <h3 class="uni-card-title"></h3>
-              <p style="font-size:0.85rem; margin-bottom:12px;"><i data-lucide="map-pin" style="width:12px;height:12px;display:inline;"></i> , </p>
-              <div class="uni-stat">Avg. Rent: <span>{uni.stats.avgRent}/mo</span></div>
-              <div class="uni-stat">Safety Grade: <span>/5.0</span></div>
-              <div class="uni-stat">Indian Students: <span></span></div>
-              <a href="university-details.html?id=" class="btn btn-outline" style="width:100%; margin-top:12px; font-size:0.8rem; padding:8px;">View Campus Guide</a>
+              <h3 class="uni-card-title">${uni.name}</h3>
+              
+              <div class="uni-stats-grid">
+                <div class="uni-stat-box">
+                  <span class="stat-label">Avg Rent</span>
+                  <span class="stat-value">$${uni.stats.avgRent}</span>
+                </div>
+                <div class="uni-stat-box">
+                  <span class="stat-label">Safety</span>
+                  <span class="stat-value">${uni.stats.safetyRating}/5</span>
+                </div>
+                <div class="uni-stat-box" style="border-right:none; padding-right:0;">
+                  <span class="stat-label">Students</span>
+                  <span class="stat-value">${uni.stats.indianStudentCount}</span>
+                </div>
+              </div>
+              
+              <a href="university-details.html?id=${uni.id}"
+                 class="btn btn-outline campus-guide-btn"
+                 data-uni-id="${uni.id}"
+                 style="width:100%; margin-top:16px; padding:10px; font-weight:600; display:flex; justify-content:center; align-items:center; gap:8px;">
+                 View Campus Guide <i data-lucide="arrow-right" style="width:16px;"></i>
+              </a>
             </div>
           </div>
-        ).join("");
+        `).join("");
         if (typeof lucide !== "undefined") lucide.createIcons();
       }
 

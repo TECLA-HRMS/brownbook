@@ -14,6 +14,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <!-- Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- AOS - Animate On Scroll -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
 </head>
 <body id="home-page">
   <div id="header-root"></div>
@@ -21,47 +23,125 @@
   <!-- Hero Section -->
   <section class="hero-section">
     <div class="container">
-      <h1 class="hero-title">Find your student housing, matched with <span class="brand-accent-italic">verified roommates</span>.</h1>
-      <p class="hero-subtitle">The editorial-grade marketplace designed exclusively for Indian international students moving to the United States. Secure your lease before landing.</p>
-      <div style="display:flex; justify-content:flex-start; gap:var(--space-md); flex-wrap:wrap; margin-top:var(--space-md);">
+      <h1 class="hero-title" data-aos="fade-up" data-aos-duration="800">Find your student housing, matched with <span class="brand-accent-italic">verified roommates</span>.</h1>
+      <p class="hero-subtitle" data-aos="fade-up" data-aos-delay="120" data-aos-duration="800">The editorial-grade marketplace designed exclusively for Indian international students moving to the United States. Secure your lease before landing.</p>
+      <div style="display:flex; justify-content:flex-start; gap:var(--space-md); flex-wrap:wrap; margin-top:var(--space-md);" data-aos="fade-up" data-aos-delay="240" data-aos-duration="700">
         <a href="find-a-place.html" class="btn btn-primary">Find a Place</a>
         <a href="post-a-place.html" class="btn btn-secondary">Post a Listing</a>
       </div>
     </div>
   </section>
 
-  <!-- Embedded Search Preview -->
-  <section class="section">
-    <div class="container" style="max-width: 900px; background-color: var(--color-surface-white); padding: var(--space-xl); border: var(--border-width-thin) var(--border-style) var(--color-border-soft); border-radius: var(--border-radius-lg); box-shadow: var(--shadow-lg); transform: translateY(-20px);">
-      <h2 style="font-family: var(--font-sans); font-size:1.1rem; font-weight:700; color:var(--color-brand-brown); margin-bottom:12px; text-transform:uppercase; letter-spacing:0.05em; text-align:center;">Search Your Campus Direct</h2>
-      <form action="find-a-place.html" method="GET" style="display:grid; grid-template-columns:1fr; gap:16px; align-items:flex-end;">
-        <div style="display:grid; grid-template-columns: 1fr; gap:16px;">
-          <div class="form-group" style="margin-bottom:0;">
-            <label class="form-label">University / College</label>
-            <select class="form-control" name="uni" id="hero-uni-select">
-              <option value="all">All Universities</option>
-              <option value="neu">Northeastern University (NEU)</option>
-              <option value="bu">Boston University (BU)</option>
-              <option value="harvard">Harvard University</option>
-              <option value="mit">Massachusetts Institute of Technology</option>
-              <option value="nyu">New York University (NYU)</option>
-            </select>
+  <!-- Embedded Search Preview — Premium -->
+  <section style="background:linear-gradient(180deg, var(--color-surface-light, #F8F5F2) 0%, #fff 100%); padding: 0 0 1px; margin-top:-2px;">
+    <div class="container" data-aos="fade-up" data-aos-duration="700" data-aos-delay="80" style="max-width:900px;">
+
+      <!-- Search Card -->
+      <div style="background:#fff; border-radius:20px; box-shadow: 0 8px 32px rgba(74,55,40,0.12), 0 2px 8px rgba(0,0,0,0.06); border:1px solid #EDE8E3; padding: 32px 36px; position:relative; overflow:hidden; transform:translateY(-40px);">
+
+        <!-- Decorative top accent bar -->
+        <div style="position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg, #4A3728, #AC8567, #d4a87a);border-radius:20px 20px 0 0;"></div>
+
+        <!-- Header -->
+        <div style="text-align:center; margin-bottom:24px;">
+          <span style="display:inline-flex;align-items:center;gap:6px;background:#FBF8F5;border:1px solid #DDD6CE;border-radius:40px;padding:4px 14px;font-size:0.7rem;font-weight:700;color:#7C5C46;letter-spacing:0.08em;text-transform:uppercase;">
+            <i data-lucide="search" style="width:11px;height:11px;"></i> Quick Search
+          </span>
+          <h2 style="font-size:1.4rem;font-weight:800;color:#1E1B18;margin:10px 0 4px;">Find your perfect student home</h2>
+          <p style="font-size:0.85rem;color:#9CA3AF;margin:0;">Search by university, listing type, and your budget — all in one place.</p>
+        </div>
+
+        <!-- Inline search form -->
+        <form action="find-a-place.html" method="GET" id="hero-search-form">
+          <div style="display:grid; grid-template-columns:1fr 1.4fr 1fr auto; gap:12px; align-items:flex-end;">
+
+            <!-- Type -->
+            <div>
+              <label style="display:block;font-size:0.7rem;font-weight:700;color:#6B7280;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px;">I'm looking for</label>
+              <div style="position:relative;">
+                <i data-lucide="home" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);width:15px;color:#AC8567;pointer-events:none;"></i>
+                <select name="type" style="width:100%;padding:12px 12px 12px 38px;border:1.5px solid #E5E0D8;border-radius:12px;background:#FAFAF9;font-size:0.875rem;color:#374151;outline:none;appearance:none;cursor:pointer;transition:border-color 0.2s;" onfocus="this.style.borderColor='#AC8567'" onblur="this.style.borderColor='#E5E0D8'">
+                  <option value="">Any listing type</option>
+                  <option value="apartment">Apartment</option>
+                  <option value="room">Private Room</option>
+                  <option value="shared">Shared Room</option>
+                  <option value="sublease">Sublease</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- University -->
+            <div>
+              <label style="display:block;font-size:0.7rem;font-weight:700;color:#6B7280;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px;">Near University</label>
+              <div style="position:relative;">
+                <i data-lucide="graduation-cap" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);width:15px;color:#AC8567;pointer-events:none;"></i>
+                <select name="uni" id="hero-uni-select" style="width:100%;padding:12px 12px 12px 38px;border:1.5px solid #E5E0D8;border-radius:12px;background:#FAFAF9;font-size:0.875rem;color:#374151;outline:none;appearance:none;cursor:pointer;transition:border-color 0.2s;" onfocus="this.style.borderColor='#AC8567'" onblur="this.style.borderColor='#E5E0D8'">
+                  <option value="all">All Universities</option>
+                  <option value="neu">Northeastern University (NEU)</option>
+                  <option value="bu">Boston University (BU)</option>
+                  <option value="harvard">Harvard University</option>
+                  <option value="mit">MIT</option>
+                  <option value="nyu">New York University (NYU)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Budget -->
+            <div>
+              <label style="display:block;font-size:0.7rem;font-weight:700;color:#6B7280;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px;">Max Budget</label>
+              <div style="position:relative;">
+                <i data-lucide="dollar-sign" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);width:15px;color:#AC8567;pointer-events:none;"></i>
+                <select name="budget" style="width:100%;padding:12px 12px 12px 38px;border:1.5px solid #E5E0D8;border-radius:12px;background:#FAFAF9;font-size:0.875rem;color:#374151;outline:none;appearance:none;cursor:pointer;transition:border-color 0.2s;" onfocus="this.style.borderColor='#AC8567'" onblur="this.style.borderColor='#E5E0D8'">
+                  <option value="">Any budget</option>
+                  <option value="800">Under $800/mo</option>
+                  <option value="1200">Under $1,200/mo</option>
+                  <option value="1600">Under $1,600/mo</option>
+                  <option value="2000">Under $2,000/mo</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- CTA -->
+            <button type="submit" style="padding:12px 24px;background:linear-gradient(135deg,#4A3728,#6b4c37);color:#fff;border:none;border-radius:12px;font-size:0.875rem;font-weight:700;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:8px;box-shadow:0 4px 12px rgba(74,55,40,0.35);transition:all 0.2s;" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 20px rgba(74,55,40,0.45)'" onmouseout="this.style.transform='';this.style.boxShadow='0 4px 12px rgba(74,55,40,0.35)'">
+              <i data-lucide="search" style="width:16px;"></i> Search
+            </button>
+          </div>
+        </form>
+
+        <!-- Trust badges -->
+        <div style="display:flex;align-items:center;gap:20px;margin-top:20px;padding-top:18px;border-top:1px solid #F0ECE8;flex-wrap:wrap;">
+          <div style="display:flex;align-items:center;gap:6px;font-size:0.75rem;color:#6B7280;">
+            <i data-lucide="shield-check" style="width:14px;color:#2E7D32;"></i>
+            <span>Verified student listings only</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;font-size:0.75rem;color:#6B7280;">
+            <i data-lucide="users" style="width:14px;color:#AC8567;"></i>
+            <span>Match by lifestyle & diet</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;font-size:0.75rem;color:#6B7280;">
+            <i data-lucide="zap" style="width:14px;color:#F59E0B;"></i>
+            <span>No broker fees</span>
+          </div>
+          <div style="margin-left:auto;font-size:0.75rem;color:#9CA3AF;">
+            <strong style="color:#1E1B18;">4,200+</strong> active listings
           </div>
         </div>
-        <button type="submit" class="btn btn-primary" style="width: 100%;"><i data-lucide="search" style="width:16px;"></i> Browse Housing Options</button>
-      </form>
+
+      </div>
     </div>
   </section>
+
+
 
   <!-- Pick Your Campus Section -->
   <section class="section section-alternate">
     <div class="container">
-      <div style="text-align: center; margin-bottom: var(--space-xl);">
+      <div style="text-align: center; margin-bottom: var(--space-xl);" data-aos="fade-up" data-aos-duration="700">
         <h2>Pick your <span class="brand-accent-italic">campus guide</span></h2>
         <p>Explore rent ranges, neighborhood safety ratings, grocery hubs, and commute indexes.</p>
       </div>
 
-      <div class="carousel-wrapper">
+      <div class="carousel-wrapper" data-aos="fade-up" data-aos-delay="150" data-aos-duration="700">
         <button class="carousel-btn carousel-btn-prev" id="prev-btn" aria-label="Previous"><i data-lucide="chevron-left"></i></button>
         <div class="carousel-container" id="campus-carousel-container">
           <!-- Dynamic rendering from data.js -->
@@ -78,113 +158,331 @@
   <!-- How It Works Section -->
   <section class="section">
     <div class="container">
-      <div style="text-align: center; margin-bottom: var(--space-xxl);">
+      <div style="text-align: center; margin-bottom: var(--space-xxl);" data-aos="fade-up" data-aos-duration="700">
         <h2>How Brownbook <span class="brand-accent-italic">protects you</span></h2>
         <p>A safe, student-focused leasing workflow built to bypass expensive brokers.</p>
       </div>
 
       <div class="how-it-works-step">
-        <div>
-          <span class="step-number">01</span>
-          <h3 style="margin-top:12px;">Sign Up & Verify Your .edu</h3>
-          <p style="margin-top:8px;">Submit your university admission letter or .edu email address. We verify every student profile to ensure zero scams. Look for the brown verified tick.</p>
-          <a href="signup.html" class="btn btn-ghost" style="padding-left:0; margin-top:12px;">Verify student status <i data-lucide="arrow-right" style="width:14px;"></i></a>
+        <div data-aos="fade-right" data-aos-duration="800" data-aos-delay="100" style="position:relative;">
+          <span class="step-number-watermark">01</span>
+          <div class="step-content-wrapper">
+            <h3 style="font-size:1.5rem; font-weight:800; color:#1E1B18; margin-bottom:12px;">Sign Up & Verify Your .edu</h3>
+            <p style="color:#6B7280; line-height:1.6; margin-bottom:24px;">Submit your university admission letter or .edu email address. We verify every student profile to ensure zero scams. Look for the brown verified tick.</p>
+            <a href="signup.html" class="btn btn-ghost" style="padding:0; font-size:0.9rem; font-weight:700;">Verify student status <i data-lucide="arrow-right" style="width:16px;"></i></a>
+          </div>
         </div>
-        <div>
-          <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80" alt="Students studying together" class="step-image">
+        <div data-aos="fade-left" data-aos-duration="800" data-aos-delay="200" style="width:100%; max-width:560px;">
+          <div class="step-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80" alt="Students studying together" class="step-image">
+          </div>
         </div>
       </div>
 
       <div class="how-it-works-step">
-        <div>
-          <span class="step-number">02</span>
-          <h3 style="margin-top:12px;">Match by Lifestyle & Food</h3>
-          <p style="margin-top:8px;">Search roommates based on dietary habits (veg/non-veg ok), native Indian state hometowns, program courses, and sleeping habits. Say goodbye to lifestyle clashes.</p>
-          <a href="find-a-place.html" class="btn btn-ghost" style="padding-left:0; margin-top:12px;">Search roommates <i data-lucide="arrow-right" style="width:14px;"></i></a>
+        <div data-aos="fade-left" data-aos-duration="800" data-aos-delay="100" style="position:relative;">
+          <span class="step-number-watermark">02</span>
+          <div class="step-content-wrapper">
+            <h3 style="font-size:1.5rem; font-weight:800; color:#1E1B18; margin-bottom:12px;">Match by Lifestyle & Food</h3>
+            <p style="color:#6B7280; line-height:1.6; margin-bottom:24px;">Search roommates based on dietary habits (veg/non-veg ok), native Indian state hometowns, program courses, and sleeping habits. Say goodbye to lifestyle clashes.</p>
+            <a href="find-a-place.html" class="btn btn-ghost" style="padding:0; font-size:0.9rem; font-weight:700;">Search roommates <i data-lucide="arrow-right" style="width:16px;"></i></a>
+          </div>
         </div>
-        <div>
-          <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=800&q=80" alt="Cooking in kitchen" class="step-image">
+        <div data-aos="fade-right" data-aos-duration="800" data-aos-delay="200" style="width:100%; max-width:560px;">
+          <div class="step-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=800&q=80" alt="Cooking in kitchen" class="step-image">
+          </div>
         </div>
       </div>
 
       <div class="how-it-works-step">
-        <div>
-          <span class="step-number">03</span>
-          <h3 style="margin-top:12px;">Lease Securely Together</h3>
-          <p style="margin-top:8px;">Explore active apartments, chat directly with verified student tenants transferring their leases, or pair up with incoming batchmates to lease a new apartment together.</p>
-          <a href="post-a-place.html" class="btn btn-ghost" style="padding-left:0; margin-top:12px;">Post listing <i data-lucide="arrow-right" style="width:14px;"></i></a>
-        </div>
-        <div>
-          <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=800&q=80" alt="Apartment living room" class="step-image">
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Testimonials Section -->
-  <section class="section section-alternate">
-    <div class="container">
-      <div style="text-align: center; margin-bottom: var(--space-xl);">
-        <h2>Loved by Indian <span class="brand-accent-italic">international grads</span></h2>
-        <p>Real stories of students who found comfortable housing and friendly roommates.</p>
-      </div>
-
-      <div class="grid grid-3">
-        <div class="testimonial-card">
-          <div class="testimonial-quote">"Being a pure vegetarian from Mumbai, I was terrified of sharing a kitchen. Through Brownbook, I matched with two senior girls at NEU who are also veg. Best decision ever!"</div>
-          <div class="testimonial-user">
-            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" alt="User avatar" class="testimonial-avatar">
-            <div>
-              <div style="font-weight:700; color:var(--color-text-near-black);">Riya Sharma</div>
-              <div style="font-size:0.8rem; color:var(--color-text-muted);">Northeastern University, MSCS</div>
-            </div>
+        <div data-aos="fade-right" data-aos-duration="800" data-aos-delay="100" style="position:relative;">
+          <span class="step-number-watermark">03</span>
+          <div class="step-content-wrapper">
+            <h3 style="font-size:1.5rem; font-weight:800; color:#1E1B18; margin-bottom:12px;">Lease Securely Together</h3>
+            <p style="color:#6B7280; line-height:1.6; margin-bottom:24px;">Explore active apartments, chat directly with verified student tenants transferring their leases, or pair up with incoming batchmates to lease a new apartment together.</p>
+            <a href="post-a-place.html" class="btn btn-ghost" style="padding:0; font-size:0.9rem; font-weight:700;">Post listing <i data-lucide="arrow-right" style="width:16px;"></i></a>
           </div>
         </div>
-
-        <div class="testimonial-card">
-          <div class="testimonial-quote">"Finding budget housing in Mission Hill from Hyderabad was almost impossible. Finding roommates who understood my schedule was a breeze on this site."</div>
-          <div class="testimonial-user">
-            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80" alt="User avatar" class="testimonial-avatar">
-            <div>
-              <div style="font-weight:700; color:var(--color-text-near-black);">Siddharth Rao</div>
-              <div style="font-size:0.8rem; color:var(--color-text-muted);">Northeastern University, MSIS</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="testimonial-card">
-          <div class="testimonial-quote">"Co-signed a 2-BHK lease in Allston with a roommate I met on Brownbook. We aligned on cleanliness rules beforehand, so we have zero friction."</div>
-          <div class="testimonial-user">
-            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=150&q=80" alt="User avatar" class="testimonial-avatar">
-            <div>
-              <div style="font-weight:700; color:var(--color-text-near-black);">Varun Malhotra</div>
-              <div style="font-size:0.8rem; color:var(--color-text-muted);">Boston University, MBA</div>
-            </div>
+        <div data-aos="fade-left" data-aos-duration="800" data-aos-delay="200" style="width:100%; max-width:560px;">
+          <div class="step-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=800&q=80" alt="Apartment living room" class="step-image">
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Coming Soon Waitlist Section -->
-  <section class="section">
-    <div class="container" style="max-width: 600px; text-align: center;">
-      <h2>Universities <span class="brand-accent-italic">Rolling Out</span></h2>
-      <p style="margin-top: 8px; margin-bottom: 24px;">Moving to a university outside Boston or NYC? Join our waiting list. We verify student emails and open up cities once we hit 200+ signups.</p>
-      
-      <form id="waitlist-form" style="display:flex; flex-direction:column; gap:12px;">
-        <input type="email" class="form-control" placeholder="Enter your student email (.edu)..." required>
-        <select class="form-control" required>
-          <option value="">Select Target University</option>
-          <option value="usc">University of Southern California (USC)</option>
-          <option value="asu">Arizona State University (ASU)</option>
-          <option value="utd">University of Texas at Dallas (UTD)</option>
-          <option value="sjsu">San Jose State University (SJSU)</option>
-        </select>
-        <button type="submit" class="btn btn-primary">Join Waitlist Queue</button>
-      </form>
+  <!-- Testimonials Section — Modern Card Redesign -->
+  <section style="background:#fff; padding:88px 0; border-top:1px solid #F0ECE8;">
+    <div class="container" style="max-width:1100px;">
+
+      <!-- Section header -->
+      <div style="text-align:center; margin-bottom:56px;" data-aos="fade-up" data-aos-duration="700">
+        <span style="display:inline-block;background:#FBF8F5;border:1px solid #DDD6CE;border-radius:40px;padding:4px 14px;font-size:0.72rem;font-weight:700;color:#7C5C46;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:16px;">Student Stories</span>
+        <h2 style="font-size:clamp(1.8rem,3.5vw,2.5rem);font-weight:800;color:#1E1B18;line-height:1.2;margin-bottom:12px;">
+          Loved by Indian <em style="font-style:italic;color:#AC8567;font-family:'Fraunces',serif;">international grads</em>
+        </h2>
+        <p style="color:#6B7280;font-size:1rem;max-width:480px;margin:0 auto;line-height:1.7;">Real stories of students who found comfortable housing and trusted roommates.</p>
+      </div>
+
+      <!-- Cards grid -->
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:stretch;">
+
+        <!-- Card 1 — Light -->
+        <div data-aos="fade-up" data-aos-delay="0" data-aos-duration="700" style="background:#FAFAF9;border:1px solid #EDE8E3;border-radius:20px;padding:32px 28px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;transition:transform 0.2s,box-shadow 0.2s;"
+          onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 16px 40px rgba(74,55,40,0.1)'"
+          onmouseout="this.style.transform='';this.style.boxShadow=''">
+          <!-- Decorative quote mark -->
+          <div style="position:absolute;top:18px;right:22px;font-size:5rem;line-height:1;color:#EDE8E3;font-family:'Fraunces',serif;font-weight:800;pointer-events:none;user-select:none;">"</div>
+          <div>
+            <!-- Stars -->
+            <div style="display:flex;gap:3px;margin-bottom:16px;">
+              <span style="color:#F59E0B;font-size:0.9rem;">★★★★★</span>
+            </div>
+            <!-- Quote -->
+            <p style="font-size:0.95rem;color:#374151;line-height:1.75;font-style:italic;margin:0 0 28px;">
+              "Being a pure vegetarian from Mumbai, I was terrified of sharing a kitchen. Through Brownbook, I matched with two senior girls at NEU who are also veg. Best decision ever!"
+            </p>
+          </div>
+          <!-- User -->
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div style="position:relative;flex-shrink:0;">
+              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" alt="Riya Sharma" style="width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #AC8567;">
+              <span style="position:absolute;bottom:-2px;right:-2px;width:14px;height:14px;background:#2E7D32;border-radius:50%;border:2px solid #FAFAF9;display:flex;align-items:center;justify-content:center;">
+                <i data-lucide="check" style="width:8px;color:#fff;stroke-width:3;"></i>
+              </span>
+            </div>
+            <div>
+              <div style="font-size:0.875rem;font-weight:700;color:#1E1B18;">Riya Sharma</div>
+              <div style="font-size:0.75rem;color:#9CA3AF;margin-top:2px;">Northeastern University · MSCS</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 — Dark (featured) -->
+        <div data-aos="fade-up" data-aos-delay="150" data-aos-duration="700" style="background:linear-gradient(145deg,#3d2e22 0%,#4A3728 60%,#5a3d2b 100%);border-radius:20px;padding:32px 28px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;box-shadow:0 20px 50px rgba(74,55,40,0.3);transition:transform 0.2s;"
+          onmouseover="this.style.transform='translateY(-4px)'"
+          onmouseout="this.style.transform=''">
+          <!-- Glow orb -->
+          <div style="position:absolute;top:-30px;right:-30px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(172,133,103,0.3) 0%,transparent 70%);pointer-events:none;"></div>
+          <!-- Decorative quote mark -->
+          <div style="position:absolute;top:18px;right:22px;font-size:5rem;line-height:1;color:rgba(255,255,255,0.08);font-family:'Fraunces',serif;font-weight:800;pointer-events:none;user-select:none;">"</div>
+          <div>
+            <!-- Stars -->
+            <div style="display:flex;gap:3px;margin-bottom:16px;">
+              <span style="color:#F59E0B;font-size:0.9rem;">★★★★★</span>
+            </div>
+            <!-- Quote -->
+            <p style="font-size:0.95rem;color:rgba(255,255,255,0.88);line-height:1.75;font-style:italic;margin:0 0 28px;">
+              "Finding budget housing in Mission Hill from Hyderabad was almost impossible. Finding roommates who understood my schedule was a breeze on this site."
+            </p>
+          </div>
+          <!-- User -->
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div style="position:relative;flex-shrink:0;">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80" alt="Siddharth Rao" style="width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid rgba(172,133,103,0.7);">
+              <span style="position:absolute;bottom:-2px;right:-2px;width:14px;height:14px;background:#2E7D32;border-radius:50%;border:2px solid #4A3728;display:flex;align-items:center;justify-content:center;">
+                <i data-lucide="check" style="width:8px;color:#fff;stroke-width:3;"></i>
+              </span>
+            </div>
+            <div>
+              <div style="font-size:0.875rem;font-weight:700;color:#fff;">Siddharth Rao</div>
+              <div style="font-size:0.75rem;color:rgba(255,255,255,0.5);margin-top:2px;">Northeastern University · MSIS</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 — Light -->
+        <div data-aos="fade-up" data-aos-delay="300" data-aos-duration="700" style="background:#FAFAF9;border:1px solid #EDE8E3;border-radius:20px;padding:32px 28px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;transition:transform 0.2s,box-shadow 0.2s;"
+          onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 16px 40px rgba(74,55,40,0.1)'"
+          onmouseout="this.style.transform='';this.style.boxShadow=''">
+          <!-- Decorative quote mark -->
+          <div style="position:absolute;top:18px;right:22px;font-size:5rem;line-height:1;color:#EDE8E3;font-family:'Fraunces',serif;font-weight:800;pointer-events:none;user-select:none;">"</div>
+          <div>
+            <!-- Stars -->
+            <div style="display:flex;gap:3px;margin-bottom:16px;">
+              <span style="color:#F59E0B;font-size:0.9rem;">★★★★★</span>
+            </div>
+            <!-- Quote -->
+            <p style="font-size:0.95rem;color:#374151;line-height:1.75;font-style:italic;margin:0 0 28px;">
+              "Co-signed a 2-BHK lease in Allston with a roommate I met on Brownbook. We aligned on cleanliness rules beforehand, so we have zero friction."
+            </p>
+          </div>
+          <!-- User -->
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div style="position:relative;flex-shrink:0;">
+              <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=150&q=80" alt="Varun Malhotra" style="width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #AC8567;">
+              <span style="position:absolute;bottom:-2px;right:-2px;width:14px;height:14px;background:#2E7D32;border-radius:50%;border:2px solid #FAFAF9;display:flex;align-items:center;justify-content:center;">
+                <i data-lucide="check" style="width:8px;color:#fff;stroke-width:3;"></i>
+              </span>
+            </div>
+            <div>
+              <div style="font-size:0.875rem;font-weight:700;color:#1E1B18;">Varun Malhotra</div>
+              <div style="font-size:0.75rem;color:#9CA3AF;margin-top:2px;">Boston University · MBA</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom trust bar -->
+      <div data-aos="fade-up" data-aos-delay="100" data-aos-duration="600" style="display:flex;align-items:center;justify-content:center;gap:32px;margin-top:48px;padding-top:32px;border-top:1px solid #F0ECE8;flex-wrap:wrap;">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span style="font-size:1.1rem;font-weight:800;color:#1E1B18;">4.9</span>
+          <span style="color:#F59E0B;font-size:0.9rem;">★★★★★</span>
+          <span style="font-size:0.8rem;color:#9CA3AF;">avg rating</span>
+        </div>
+        <div style="width:1px;height:20px;background:#E5E7EB;"></div>
+        <div style="font-size:0.8rem;color:#6B7280;"><strong style="color:#1E1B18;">2,400+</strong> verified student reviews</div>
+        <div style="width:1px;height:20px;background:#E5E7EB;"></div>
+        <div style="font-size:0.8rem;color:#6B7280;"><strong style="color:#1E1B18;">98%</strong> would recommend to a friend</div>
+      </div>
+
     </div>
   </section>
+
+
+
+  <!-- Waitlist Section — Clean Split Layout -->
+  <section style="background:#F8F5F2; padding:80px 0; border-top:1px solid #EDE8E3;">
+    <div class="container" style="max-width:1060px;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;">
+
+        <!-- LEFT: Copy -->
+        <div data-aos="fade-right" data-aos-duration="800">
+          <!-- Tag -->
+          <div style="display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid #DDD6CE;border-radius:40px;padding:5px 14px;margin-bottom:22px;">
+            <span style="width:7px;height:7px;border-radius:50%;background:#AC8567;display:inline-block;"></span>
+            <span style="font-size:0.72rem;font-weight:700;color:#7C5C46;letter-spacing:0.08em;text-transform:uppercase;">Coming to your city</span>
+          </div>
+
+          <h2 style="font-size:clamp(1.8rem,3.5vw,2.5rem);font-weight:800;color:#1E1B18;line-height:1.18;margin-bottom:16px;">
+            Your university.<br>
+            <span style="color:#AC8567;">Next on the list.</span>
+          </h2>
+
+          <p style="color:#6B7280;font-size:1rem;line-height:1.75;margin-bottom:32px;max-width:400px;">
+            Moving outside Boston or NYC? Reserve your spot — we open each city the moment we hit <strong style="color:#4A3728;">200 student signups</strong> and verify every .edu email.
+          </p>
+
+          <!-- Benefit checklist -->
+          <ul style="list-style:none;padding:0;margin:0 0 36px;display:flex;flex-direction:column;gap:12px;">
+            <li style="display:flex;align-items:flex-start;gap:12px;">
+              <span style="width:22px;height:22px;border-radius:50%;background:#4A3728;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;">
+                <i data-lucide="check" style="width:12px;color:#fff;stroke-width:3;"></i>
+              </span>
+              <span style="font-size:0.9rem;color:#374151;line-height:1.5;">Free early access — no credit card needed</span>
+            </li>
+            <li style="display:flex;align-items:flex-start;gap:12px;">
+              <span style="width:22px;height:22px;border-radius:50%;background:#4A3728;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;">
+                <i data-lucide="check" style="width:12px;color:#fff;stroke-width:3;"></i>
+              </span>
+              <span style="font-size:0.9rem;color:#374151;line-height:1.5;">Get notified the moment your city launches</span>
+            </li>
+            <li style="display:flex;align-items:flex-start;gap:12px;">
+              <span style="width:22px;height:22px;border-radius:50%;background:#4A3728;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;">
+                <i data-lucide="check" style="width:12px;color:#fff;stroke-width:3;"></i>
+              </span>
+              <span style="font-size:0.9rem;color:#374151;line-height:1.5;">Join 1,800+ verified Indian students already waiting</span>
+            </li>
+          </ul>
+
+          <!-- Social proof -->
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div style="display:flex;">
+              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=40&q=80" style="width:32px;height:32px;border-radius:50%;border:2px solid #fff;object-fit:cover;" alt="">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=40&q=80" style="width:32px;height:32px;border-radius:50%;border:2px solid #fff;object-fit:cover;margin-left:-8px;" alt="">
+              <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=40&q=80" style="width:32px;height:32px;border-radius:50%;border:2px solid #fff;object-fit:cover;margin-left:-8px;" alt="">
+              <div style="width:32px;height:32px;border-radius:50%;background:#AC8567;border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-size:0.58rem;font-weight:800;color:#fff;margin-left:-8px;">+1.8k</div>
+            </div>
+            <div>
+              <div style="font-size:0.78rem;font-weight:700;color:#1E1B18;">1,800+ students joined</div>
+              <div style="font-size:0.7rem;color:#9CA3AF;margin-top:1px;">across 14 universities worldwide</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: Form card -->
+        <div data-aos="fade-left" data-aos-duration="800" style="background:#fff;border-radius:20px;padding:36px;box-shadow:0 4px 6px rgba(0,0,0,0.04),0 12px 40px rgba(74,55,40,0.08);border:1px solid #EDE8E3;">
+
+          <div style="margin-bottom:24px;">
+            <h3 style="font-size:1.2rem;font-weight:800;color:#1E1B18;margin-bottom:6px;">Reserve your spot</h3>
+            <p style="font-size:0.85rem;color:#9CA3AF;">Takes 20 seconds. We'll notify you first when your city is ready.</p>
+          </div>
+
+          <form id="waitlist-form" style="display:flex;flex-direction:column;gap:14px;">
+
+            <div>
+              <label style="display:block;font-size:0.78rem;font-weight:600;color:#374151;margin-bottom:6px;letter-spacing:0.02em;">Student Email</label>
+              <div style="position:relative;">
+                <i data-lucide="mail" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);width:15px;color:#9CA3AF;pointer-events:none;"></i>
+                <input type="email" id="waitlist-email"
+                  style="width:100%;padding:12px 14px 12px 40px;border:1.5px solid #E5E7EB;border-radius:10px;font-size:0.875rem;color:#1E1B18;background:#F9FAFB;outline:none;box-sizing:border-box;transition:all 0.2s ease;"
+                  placeholder="you@northeastern.edu" required
+                  onfocus="this.style.borderColor='#AC8567';this.style.background='#fff';this.style.boxShadow='0 0 0 3px rgba(172,133,103,0.12)'"
+                  onblur="this.style.borderColor='#E5E7EB';this.style.background='#F9FAFB';this.style.boxShadow='none'">
+              </div>
+            </div>
+
+            <div>
+              <label style="display:block;font-size:0.78rem;font-weight:600;color:#374151;margin-bottom:6px;letter-spacing:0.02em;">Target University</label>
+              <div style="position:relative;">
+                <i data-lucide="map-pin" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);width:15px;color:#9CA3AF;pointer-events:none;z-index:1;"></i>
+                <select id="waitlist-uni"
+                  style="width:100%;padding:12px 14px 12px 40px;border:1.5px solid #E5E7EB;border-radius:10px;font-size:0.875rem;color:#1E1B18;background:#F9FAFB;outline:none;box-sizing:border-box;cursor:pointer;transition:all 0.2s ease;appearance:none;"
+                  required
+                  onfocus="this.style.borderColor='#AC8567';this.style.background='#fff';this.style.boxShadow='0 0 0 3px rgba(172,133,103,0.12)'"
+                  onblur="this.style.borderColor='#E5E7EB';this.style.background='#F9FAFB';this.style.boxShadow='none'">
+                  <option value="">Select your university...</option>
+                  <option value="usc">University of Southern California (USC)</option>
+                  <option value="asu">Arizona State University (ASU)</option>
+                  <option value="utd">University of Texas at Dallas (UTD)</option>
+                  <option value="sjsu">San Jose State University (SJSU)</option>
+                  <option value="purdue">Purdue University</option>
+                  <option value="osu">Ohio State University</option>
+                </select>
+                <i data-lucide="chevron-down" style="position:absolute;right:14px;top:50%;transform:translateY(-50%);width:14px;color:#9CA3AF;pointer-events:none;"></i>
+              </div>
+            </div>
+
+            <!-- Progress nudge -->
+            <div style="background:#FBF8F5;border:1px solid #EDE8E3;border-radius:10px;padding:12px 14px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;">
+                <span style="font-size:0.75rem;font-weight:600;color:#4A3728;">USC · Opening soon</span>
+                <span style="font-size:0.72rem;color:#AC8567;font-weight:700;">147 of 200</span>
+              </div>
+              <div style="height:5px;background:#E5E7EB;border-radius:20px;overflow:hidden;">
+                <div style="height:100%;width:73%;background:linear-gradient(90deg,#AC8567,#d4a87a);border-radius:20px;"></div>
+              </div>
+              <p style="font-size:0.68rem;color:#9CA3AF;margin-top:6px;margin-bottom:0;">53 more signups to unlock this city 🚀</p>
+            </div>
+
+            <button type="submit"
+              style="width:100%;padding:14px;border-radius:10px;border:none;background:#4A3728;color:#fff;font-size:0.9rem;font-weight:700;letter-spacing:0.02em;cursor:pointer;transition:all 0.2s ease;box-shadow:0 4px 14px rgba(74,55,40,0.25);"
+              onmouseover="this.style.background='#3d2e22';this.style.transform='translateY(-1px)';this.style.boxShadow='0 8px 22px rgba(74,55,40,0.35)'"
+              onmouseout="this.style.background='#4A3728';this.style.transform='';this.style.boxShadow='0 4px 14px rgba(74,55,40,0.25)'">
+              Get Early Access →
+            </button>
+
+          </form>
+
+          <p style="text-align:center;font-size:0.72rem;color:#D1D5DB;margin-top:16px;margin-bottom:0;">
+            🔒 &nbsp;No spam. Unsubscribe anytime.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <style>
+    @media (max-width: 768px) {
+      .waitlist-grid { grid-template-columns: 1fr !important; gap: 40px !important; }
+    }
+  </style>
+
+
 
   <div id="footer-root"></div>
 
@@ -201,16 +499,34 @@
       if (carousel && db) {
         carousel.innerHTML = db.universities.map(uni => `
           <div class="uni-card">
-            <img src="${uni.image}" alt="${uni.name}" class="uni-card-img">
+            <div class="uni-card-img-wrapper">
+              <img src="${uni.image}" alt="${uni.name}" class="uni-card-img">
+              <div class="uni-card-badge"><i data-lucide="map-pin" style="width:12px;height:12px;"></i> ${uni.city}, ${uni.state}</div>
+            </div>
             <div class="uni-card-content">
               <h3 class="uni-card-title">${uni.name}</h3>
-              <p style="font-size:0.85rem; margin-bottom:12px;"><i data-lucide="map-pin" style="width:12px;height:12px;display:inline;"></i> ${uni.city}, ${uni.state}</p>
               
-              <div class="uni-stat">Avg. Rent: <span>$${uni.stats.avgRent}/mo</span></div>
-              <div class="uni-stat">Safety Grade: <span>${uni.stats.safetyRating}/5.0</span></div>
-              <div class="uni-stat">Indian Students: <span>${uni.stats.indianStudentCount}</span></div>
+              <div class="uni-stats-grid">
+                <div class="uni-stat-box">
+                  <span class="stat-label">Avg Rent</span>
+                  <span class="stat-value">$${uni.stats.avgRent}</span>
+                </div>
+                <div class="uni-stat-box">
+                  <span class="stat-label">Safety</span>
+                  <span class="stat-value">${uni.stats.safetyRating}/5</span>
+                </div>
+                <div class="uni-stat-box" style="border-right:none; padding-right:0;">
+                  <span class="stat-label">Students</span>
+                  <span class="stat-value">${uni.stats.indianStudentCount}</span>
+                </div>
+              </div>
               
-              <a href="university-details.html?id=${uni.id}" class="btn btn-outline" style="width:100%; margin-top:12px; font-size:0.8rem; padding:8px;">View Campus Guide</a>
+              <a href="university-details.html?id=${uni.id}"
+                 class="btn btn-outline campus-guide-btn"
+                 data-uni-id="${uni.id}"
+                 style="width:100%; margin-top:16px; padding:10px; font-weight:600; display:flex; justify-content:center; align-items:center; gap:8px;">
+                 View Campus Guide <i data-lucide="arrow-right" style="width:16px;"></i>
+              </a>
             </div>
           </div>
         `).join("");
@@ -228,6 +544,22 @@
         nextBtn.addEventListener("click", () => carousel.scrollBy({ left: 300, behavior: 'smooth' }));
       }
 
+      // ── AUTH GUARD: "View Campus Guide" buttons ─────────────────────────────
+      // If user is not logged in, intercept click and redirect to login with
+      // the intended destination as the ?redirect= param.
+      document.addEventListener("click", function(e) {
+        const btn = e.target.closest(".campus-guide-btn");
+        if (!btn) return;
+
+        if (!window.isLoggedIn || !window.isLoggedIn()) {
+          e.preventDefault();
+          const uniId    = btn.getAttribute("data-uni-id");
+          const dest     = encodeURIComponent("university-details.html?id=" + uniId);
+          window.location.href = "login.html?redirect=" + dest;
+        }
+        // If logged in, the default href navigation proceeds normally
+      });
+
       // Handle waitlist submission toast
       const waitlistForm = document.getElementById("waitlist-form");
       if (waitlistForm) {
@@ -244,6 +576,17 @@
           }, 1000);
         });
       }
+    });
+  </script>
+
+  <!-- AOS JS -->
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      once: true,
+      offset: 60,
+      easing: 'ease-out-cubic',
+      duration: 700
     });
   </script>
 </body>
