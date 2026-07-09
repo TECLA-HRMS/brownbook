@@ -1,0 +1,85 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saved Bookmarks - Brownbook Housing</title>
+  <link rel="stylesheet" href="../assets/css/variables.css">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/frontend.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div id="header-root"></div>
+  <main class="container section" style="max-width:900px;">
+    <h1 style="margin-bottom:8px;">My Saved <span class="brand-accent-italic">Listings</span></h1>
+    <p style="margin-bottom:24px;">Your bookmarked apartments, lease transfers, and roommate profiles.</p>
+    <div id="saved-items-container"></div>
+  </main>
+  <div id="footer-root"></div>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/nav.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      const db = window.BrownbookData;
+      const container = document.getElementById("saved-items-container");
+      const saved = db.listings.slice(0, 2);
+
+      function render() {
+        if (saved.length === 0) {
+          container.innerHTML = 
+            <div class="empty-state">
+              <div class="empty-state-icon"><i data-lucide="bookmark-x" style="width:32px;"></i></div>
+              <h3>No Saved Places Yet</h3>
+              <p>Click the bookmark icon on search result cards to save properties here.</p>
+              <a href="find-a-place.html" class="btn btn-primary">Find a Place</a>
+            </div>
+          ;
+        } else {
+          container.innerHTML = saved.map(listing => {
+            const area = db.neighborhoods.find(n => n.id === listing.neighborhoodId);
+            return 
+              <div class="listing-card fade-in" id="saved-">
+                <div class="listing-card-img-wrapper" style="width:200px;">
+                  <img src="" alt="" class="listing-card-img">
+                  <button class="bookmark-btn active" data-id=""><i data-lucide="bookmark-check" style="width:16px; fill:currentColor;"></i></button>
+                </div>
+                <div class="listing-card-info">
+                  <div>
+                    <div class="listing-card-top">
+                      <div class="listing-card-rent">{listing.rent}<span style="font-size:0.8rem;">/mo</span></div>
+                    </div>
+                    <h3 class="listing-card-title"><a href="listing-details.html?id="></a></h3>
+                    <p style="font-size:0.8rem; color:var(--color-text-muted);"><i data-lucide="map-pin" style="width:12px;"></i> </p>
+                  </div>
+                  <div style="display:flex; justify-content:flex-end; margin-top:8px;">
+                    <a href="chat.html?id=" class="btn btn-outline" style="padding:6px 12px; font-size:0.8rem;"><i data-lucide="message-square" style="width:12px;"></i> Message Host</a>
+                  </div>
+                </div>
+              </div>
+            ;
+          }).join("");
+
+          container.querySelectorAll(".bookmark-btn").forEach(btn => {
+            btn.addEventListener("click", function() {
+              const id = btn.getAttribute("data-id");
+              const index = saved.findIndex(item => item.id === id);
+              if (index > -1) {
+                saved.splice(index, 1);
+                render();
+                if(window.showToast) window.showToast("Listing removed from bookmarks.", "info");
+              }
+            });
+          });
+        }
+        if (typeof lucide !== "undefined") lucide.createIcons();
+      }
+      render();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Landlord Listing Wizard - Brownbook Housing</title>
+  <link rel="stylesheet" href="../assets/css/variables.css">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/frontend.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div id="header-root"></div>
+  <main class="container section" style="max-width:800px;">
+    <h1>Post as <span class="brand-accent-italic">Landlord</span></h1>
+    <form class="comp-section" style="margin-top:20px; border-color:var(--color-border-soft);" id="landlord-form">
+      <div class="form-group">
+        <label class="form-label" for="la-title">Property Heading</label>
+        <input type="text" id="la-title" class="form-control" value="Newly Renovated 3-BHK Duplex in Mission Hill - No Broker Fee" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="la-rent">Monthly Rent (Entire Flat, USD)</label>
+        <input type="number" id="la-rent" class="form-control" value="3200" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="la-desc">Description</label>
+        <textarea id="la-desc" class="form-control" rows="4" required>Spacious, updated kitchen appliances, hardwood floors, deck. Student friendly landlord. No brokers commissions.</textarea>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%; margin-top:20px;">Submit Property</button>
+    </form>
+  </main>
+  <div id="footer-root"></div>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/nav.js"></script>
+  <script>
+    document.getElementById("landlord-form").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const btn = this.querySelector('button[type="submit"]');
+      btn.classList.add("btn-loading");
+      setTimeout(() => {
+        btn.classList.remove("btn-loading");
+        if(window.showToast) window.showToast("Landlord property submitted!", "success");
+        window.location.href = "my-listings.html";
+      }, 1000);
+    });
+  </script>
+</body>
+</html>

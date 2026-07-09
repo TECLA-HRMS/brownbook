@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preview Listing - Brownbook Housing</title>
+  <!-- CSS Design System -->
+  <link rel="stylesheet" href="../assets/css/variables.css">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/frontend.css">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div id="header-root"></div>
+
+  <main class="container section" style="max-width: 900px;">
+    
+    <div style="margin-bottom: var(--space-xl); text-align:center;">
+      <span class="badge badge-gold" style="margin-bottom:8px;">Step 3: Preview & Submit</span>
+      <h1>Review your <span class="brand-accent-italic">listing</span></h1>
+      <p style="margin-top:8px; max-width:600px; margin-left:auto; margin-right:auto;">This is how other verified students will see your post. Check all roommate details before publishing.</p>
+    </div>
+
+    <!-- Alert banner -->
+    <div style="background-color: var(--color-warning-light); border-left: 4px solid var(--color-warning); border-radius:var(--border-radius-md); padding:var(--space-md); margin-bottom:var(--space-xl); display:flex; gap:12px; align-items:flex-start;">
+      <i data-lucide="info" style="color:var(--color-warning); flex-shrink:0;"></i>
+      <div>
+        <strong style="color:var(--color-text-near-black); font-size:0.95rem;">Pending Admin Verification</strong>
+        <p style="font-size:0.85rem; margin-top:2px;">To maintain safety, new student listings are reviewed by the Brownbook team. Once approved, the brown tick will be added and it will show up on the safety map and results board (~2-4 hours).</p>
+      </div>
+    </div>
+
+    <!-- MOCK PREVIEW DETAILS (DYNAMICALLY LOADED) -->
+    <div class="comp-section" style="padding:0; overflow:hidden;">
+      <div style="background-color:var(--color-bg-cream-2); padding:12px var(--space-md); font-weight:700; font-size:0.85rem; text-transform:uppercase; color:var(--color-brand-brown); border-bottom:1px solid var(--color-border-soft); display:flex; justify-content:space-between; align-items:center;">
+        <span>Draft Preview Mode</span>
+        <span class="badge badge-primary">Unpublished</span>
+      </div>
+
+      <div style="padding: var(--space-xl);">
+        <div class="gallery-grid" style="margin-bottom:20px;">
+          <img src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=800&q=80" alt="Room Draft" class="gallery-main">
+          <div class="gallery-sub">
+            <img src="https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?auto=format&fit=crop&w=800&q=80" alt="Draft detail 1">
+            <img src="https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=800&q=80" alt="Draft detail 2">
+          </div>
+        </div>
+
+        <div class="details-grid">
+          <div>
+            <div class="flex align-center justify-between flex-wrap gap-sm" style="margin-bottom:var(--space-md);">
+              <div style="font-family:var(--font-display); font-size:1.8rem; font-weight:700; color:var(--color-brand-brown);">
+                $<span id="preview-rent">0</span><span style="font-size:0.9rem; font-family:var(--font-sans); color:var(--color-text-muted); font-weight:normal;">/ month</span>
+              </div>
+              <div class="flex gap-xs">
+                <span class="badge badge-primary" id="preview-roomtype">Private Room</span>
+                <span class="badge badge-primary">Verification Pending</span>
+              </div>
+            </div>
+
+            <h2 id="preview-title" style="font-family:var(--font-sans); font-size:1.6rem; font-weight:800; color:var(--color-text-near-black); margin-bottom:12px;">Spacious Room</h2>
+            
+            <p style="font-size:0.9rem; color:var(--color-text-muted); margin-bottom:16px;">
+              <i data-lucide="map-pin" style="width:14px; height:14px; display:inline-block; vertical-align:middle;"></i> <span id="preview-address">Street Address</span>
+            </p>
+
+            <p id="preview-description" style="line-height:1.6; color:var(--color-text-muted); margin-bottom:24px;"></p>
+
+            <div style="margin-bottom: var(--space-xl); background-color: var(--color-bg-cream-1); border-radius: var(--border-radius-md); padding: var(--space-md); border: 1px solid var(--color-border-soft);">
+              <h4 style="font-size: 1rem; font-family: var(--font-sans); font-weight: 700; margin-bottom: 12px; display:flex; align-items:center; gap:6px;"><i data-lucide="sparkles" style="width:16px; color:var(--color-accent-gold);"></i> Roommate Compatibility Preferences</h4>
+              <div style="display:grid; grid-template-columns: repeat(2, 1fr); gap: 12px; font-size:0.85rem;">
+                <div>
+                  <span style="color:var(--color-text-muted);">Gender Preference:</span>
+                  <strong id="preview-gender-pref" style="display:block; color:var(--color-text-near-black); margin-top:2px;"></strong>
+                </div>
+                <div>
+                  <span style="color:var(--color-text-muted);">Dietary Habit:</span>
+                  <strong id="preview-diet-pref" style="display:block; color:var(--color-text-near-black); margin-top:2px;"></strong>
+                </div>
+                <div>
+                  <span style="color:var(--color-text-muted);">Indian Home State:</span>
+                  <strong id="preview-hometown-pref" style="display:block; color:var(--color-text-near-black); margin-top:2px;"></strong>
+                </div>
+                <div>
+                  <span style="color:var(--color-text-muted);">Course/Program:</span>
+                  <strong id="preview-program-pref" style="display:block; color:var(--color-text-near-black); margin-top:2px;"></strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- Lifestyle pills -->
+            <div style="margin-bottom:20px;">
+              <h4 style="font-family:var(--font-sans); margin-bottom:8px;">Lifestyle tags</h4>
+              <div class="pills-group" id="preview-lifestyle-tags">
+                <!-- Dynamic lifestyle pills -->
+              </div>
+            </div>
+          </div>
+
+          <aside>
+            <div class="sidebar-box" style="position:static; margin-top:0;">
+              <h4 style="margin-bottom:12px; border-bottom:1px solid var(--color-border-soft); padding-bottom:8px;">Your Host Profile</h4>
+              <div class="flex align-center gap-md" style="margin-bottom:12px;">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" alt="Avatar" class="avatar-img" style="width:48px; height:48px; border-radius:50%;">
+                <div>
+                  <h4 style="font-family:var(--font-sans); font-size:0.95rem; font-weight:700; color:var(--color-text-near-black);">Riya Sharma</h4>
+                  <p style="font-size:0.75rem; color:var(--color-success-green); font-weight:600;"><i data-lucide="check" style="width:12px;height:12px;display:inline;"></i> Verified Student</p>
+                </div>
+              </div>
+              <p style="font-size:0.8rem; color:var(--color-text-muted);">MSCS Student at Northeastern University. Hometown: Mumbai, India.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+
+    <!-- Actions footer -->
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-top:24px;">
+      <button class="btn btn-outline" onclick="window.history.back();"><i data-lucide="chevron-left" style="width:16px;"></i> Edit Fields</button>
+      <button class="btn btn-primary" id="btn-submit-listing">Publish Listing <i data-lucide="check" style="width:16px;"></i></button>
+    </div>
+
+  </main>
+
+  <!-- MODAL DIALOGUE (VERIFICATION PENDING) -->
+  <div class="modal-overlay" id="submit-modal">
+    <div class="modal-box" style="text-align:center;">
+      <div style="width:56px; height:56px; background-color:rgba(46, 125, 70, 0.1); border-radius:50%; display:flex; align-items:center; justify-content:center; color:var(--color-success-green); margin:0 auto 16px auto;">
+        <i data-lucide="check-circle" style="width:32px; height:32px;"></i>
+      </div>
+      <h3 style="font-size:1.5rem; margin-bottom:8px;">Listing Submitted!</h3>
+      <p style="color:var(--color-text-muted); font-size:0.9rem; margin-bottom:20px;">Your listing has been successfully queued for moderation. It will be reviewed and published to the safety maps shortly.</p>
+      <button class="btn btn-primary" id="modal-close-redirect" style="width:100%;">Go to My Listings</button>
+    </div>
+  </div>
+
+  <div id="footer-root"></div>
+
+  <!-- Shared JS files -->
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/nav.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      // Retrieve listing draft from sessionStorage
+      const draftData = sessionStorage.getItem("draft_listing");
+      if (!draftData) {
+        if (window.showToast) window.showToast("No active draft found. Displaying default template.", "warning");
+        return;
+      }
+
+      const listing = JSON.parse(draftData);
+
+      // Populate preview values
+      document.getElementById("preview-rent").textContent = listing.rent;
+      document.getElementById("preview-roomtype").textContent = listing.roomType;
+      document.getElementById("preview-title").textContent = listing.title;
+      document.getElementById("preview-address").textContent = listing.address;
+      document.getElementById("preview-description").textContent = listing.description;
+      
+      document.getElementById("preview-gender-pref").textContent = listing.genderPref;
+      document.getElementById("preview-diet-pref").textContent = listing.dietPref;
+      document.getElementById("preview-hometown-pref").textContent = listing.hometownPref;
+      document.getElementById("preview-program-pref").textContent = listing.programPref;
+
+      // Lifestyle tags
+      const tagContainer = document.getElementById("preview-lifestyle-tags");
+      if (listing.lifestyle && listing.lifestyle.length > 0) {
+        tagContainer.innerHTML = listing.lifestyle.map(tag => `<span class="pill-label" style="cursor:default; background-color:var(--color-surface-white-hover);">${tag}</span>`).join("");
+      } else {
+        tagContainer.innerHTML = `<span style="font-size:0.8rem; color:var(--color-text-muted);">No lifestyle tags selected.</span>`;
+      }
+
+      if (typeof lucide !== "undefined") {
+        lucide.createIcons();
+      }
+
+      // Handle publish action
+      const submitBtn = document.getElementById("btn-submit-listing");
+      const modal = document.getElementById("submit-modal");
+      if (submitBtn && modal) {
+        submitBtn.addEventListener("click", function() {
+          submitBtn.classList.add("btn-loading");
+          setTimeout(() => {
+            submitBtn.classList.remove("btn-loading");
+            modal.classList.add("active");
+          }, 1200);
+        });
+      }
+
+      // Modal redirect button
+      const redirectBtn = document.getElementById("modal-close-redirect");
+      if (redirectBtn) {
+        redirectBtn.addEventListener("click", function() {
+          // Clear draft session storage
+          sessionStorage.removeItem("draft_listing");
+          window.location.href = "my-listings.html";
+        });
+      }
+    });
+  </script>
+</body>
+</html>

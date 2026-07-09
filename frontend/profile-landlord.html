@@ -1,0 +1,73 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Landlord Profile - Brownbook Housing</title>
+  <link rel="stylesheet" href="../assets/css/variables.css">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/frontend.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div id="header-root"></div>
+  <section class="profile-hero" style="background-color:var(--color-brand-brown-dark);">
+    <div class="container flex align-center gap-lg">
+      <img src="https://images.unsplash.com/photo-1566492031773-4f4e44671857?auto=format&fit=crop&w=150&q=80" alt="Avatar" class="profile-avatar-large" style="border-color:var(--color-border-soft);">
+      <div>
+        <h1 style="font-size:2rem; font-family:var(--font-sans); font-weight:800; color:white;">James Callahan</h1>
+        <p style="color:#dfd2be; font-size:1.05rem;">Verified Property Owner &bull; Boston Listings Specialist</p>
+      </div>
+    </div>
+  </section>
+  <main class="container section">
+    <div class="profile-layout">
+      <aside>
+        <div class="sidebar-box" style="position:static; margin-top:0;">
+          <h3 style="font-family:var(--font-sans); font-size:1rem; font-weight:700; margin-bottom:12px;">Verification Stats</h3>
+          <div style="font-size:0.85rem; display:flex; flex-direction:column; gap:10px;">
+            <div><span style="color:var(--color-text-muted);">Active Listings:</span> <strong>3 Properties</strong></div>
+            <div><span style="color:var(--color-text-muted);">Experience:</span> <strong>15+ Years</strong></div>
+            <div><span style="color:var(--color-text-muted);">Rating:</span> <strong>4.4 â˜… (12 reviews)</strong></div>
+          </div>
+        </div>
+      </aside>
+      <div>
+        <div class="details-content-box">
+          <h2>About Landlord</h2>
+          <p style="margin-top:8px; color:var(--color-text-muted); line-height:1.6;">I manage several brownstones in Mission Hill and Fenway. I specialize in offering direct, zero-broker leasing options to international graduate students starting terms in Boston. All safety checks and lease transfers are handled professionally.</p>
+        </div>
+        <div style="margin-top:24px;">
+          <h2>Properties Available</h2>
+          <div id="landlord-listings" style="margin-top:16px;"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <div id="footer-root"></div>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/nav.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      const db = window.BrownbookData;
+      const list = document.getElementById("landlord-listings");
+      if(list && db) {
+        const items = db.listings.filter(l => l.host.name.includes("Landlord"));
+        list.innerHTML = items.map(sim => 
+          <div class="listing-card">
+            <img src="" alt="" style="width:150px; object-fit:cover;">
+            <div class="listing-card-info">
+              <h3 class="listing-card-title"><a href="listing-details.html?id="></a></h3>
+              <div class="listing-card-rent" style="font-size:1.15rem;">{sim.rent}/mo</div>
+            </div>
+          </div>
+        ).join("");
+      }
+    });
+  </script>
+</body>
+</html>

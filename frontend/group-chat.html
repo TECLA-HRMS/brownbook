@@ -1,0 +1,67 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Group Chat discussion - Brownbook Housing</title>
+  <link rel="stylesheet" href="../assets/css/variables.css">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/frontend.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div id="header-root"></div>
+  <main class="container section">
+    <div class="chat-container">
+      <div class="chat-body-pane" style="flex:1;">
+        <div class="chat-pane-header">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <div style="background-color:var(--color-brand-brown); color:white; width:40px; height:40px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:700;"><i data-lucide="users"></i></div>
+            <div>
+              <h3 style="font-family:var(--font-sans); font-size:1rem; font-weight:700; color:var(--color-text-near-black);">Fenway BHK Lease Pool</h3>
+              <p style="font-size:0.75rem; color:var(--color-text-muted);">Varun, Karthik, Anand, You</p>
+            </div>
+          </div>
+        </div>
+        <div class="chat-messages-area" id="group-messages-box">
+          <div class="message-bubble message-received">
+            <span style="font-weight:700; font-size:0.75rem; color:var(--color-accent-gold); display:block; margin-bottom:2px;">Varun Malhotra</span>
+            Hey guys, I have shortlisted a 3-BHK flat on Hemenway St. The total rent is . Would you guys like to jump in?
+          </div>
+          <div class="message-bubble message-received">
+            <span style="font-weight:700; font-size:0.75rem; color:var(--color-accent-gold); display:block; margin-bottom:2px;">Karthik Raja</span>
+            Hemenway is super close to campus! I am in. Is there laundry?
+          </div>
+        </div>
+        <form class="chat-input-area" id="group-send-form">
+          <input type="text" class="form-control" placeholder="Reply to group..." id="group-input" required>
+          <button type="submit" class="btn btn-primary" style="padding: 10px 16px;"><i data-lucide="send"></i></button>
+        </form>
+      </div>
+    </div>
+  </main>
+  <div id="footer-root"></div>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/nav.js"></script>
+  <script>
+    document.getElementById("group-send-form").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const input = document.getElementById("group-input");
+      const txt = input.value.trim();
+      if(!txt) return;
+
+      const box = document.getElementById("group-messages-box");
+      const msg = document.createElement("div");
+      msg.className = "message-bubble message-sent";
+      msg.innerHTML = <div></div><span class="message-time">Just now</span>;
+      box.appendChild(msg);
+      input.value = "";
+      box.scrollTop = box.scrollHeight;
+    });
+  </script>
+</body>
+</html>

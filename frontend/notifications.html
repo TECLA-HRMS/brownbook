@@ -1,0 +1,45 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Alerts & Notifications - Brownbook Housing</title>
+  <link rel="stylesheet" href="../assets/css/variables.css">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/frontend.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div id="header-root"></div>
+  <main class="container section" style="max-width:700px;">
+    <h1 style="margin-bottom:8px;">Recent <span class="brand-accent-italic">Notifications</span></h1>
+    <p style="margin-bottom:24px;">Track your account reviews, verification approvals, and roommate bookmarks.</p>
+    <div style="display:flex; flex-direction:column; gap:12px;" id="alerts-list"></div>
+  </main>
+  <div id="footer-root"></div>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/nav.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      const db = window.BrownbookData;
+      const list = document.getElementById("alerts-list");
+      if(list && db) {
+        list.innerHTML = db.notifications.map(n => 
+          <div class="transit-card">
+            <div class="transit-icon" style="background-color:var(--color-bg-cream-2);"><i data-lucide="bell"></i></div>
+            <div>
+              <p style="font-weight:600; color:var(--color-text-near-black);"></p>
+              <p style="font-size:0.75rem; color:var(--color-text-muted); margin-top:2px;"></p>
+            </div>
+          </div>
+        ).join("");
+        if(typeof lucide !== "undefined") lucide.createIcons();
+      }
+    });
+  </script>
+</body>
+</html>

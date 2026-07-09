@@ -1,0 +1,57 @@
+:root {
+  /* Color Palette */
+  --color-bg-cream-1: #F5F6F8;
+  --color-bg-cream-2: #EEF0F3;
+  --color-text-near-black: #1E1B18;
+  --color-text-muted: #6B7280;
+  --color-brand-brown: #4A3728;
+  --color-brand-brown-dark: #382A1E;
+  --color-accent-gold: #AC8567;
+  --color-success-green: #2E7D32;
+  --color-success-green-light: #E8F5E9;
+  --color-border-soft: #E5E7EB;
+  --color-surface-white: #FFFFFF;
+  --color-surface-white-hover: #F9FAFB;
+  --color-danger: #D32F2F;
+  --color-danger-light: #FFEBEE;
+  --color-warning: #EF6C00;
+  --color-warning-light: #FFF3E0;
+  --color-info: #1976D2;
+  --color-info-light: #E3F2FD;
+  
+  /* Typography */
+  --font-display: 'Inter', sans-serif;
+  --font-sans: 'Inter', sans-serif;
+  
+  /* Spacing Scale */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-xxl: 48px;
+  --space-xxxl: 64px;
+  
+  /* Borders and Radius */
+  --border-radius-sm: 4px;
+  --border-radius-md: 8px;
+  --border-radius-lg: 14px;
+  --border-radius-full: 9999px;
+  --border-width-thin: 1px;
+  --border-style: solid;
+  
+  /* Shadows */
+  --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px 0 rgba(0, 0, 0, 0.03);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.03);
+  
+  /* Transitions */
+  --transition-speed: 200ms;
+  --transition-timing: cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-all: all var(--transition-speed) var(--transition-timing);
+  
+  /* Layout constraints */
+  --max-width-desktop: 1440px;
+  --max-width-content: 1200px;
+  --max-width-text: 700px;
+}

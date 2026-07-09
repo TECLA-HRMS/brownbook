@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage My Listings - Brownbook Housing</title>
+  <!-- CSS Design System -->
+  <link rel="stylesheet" href="../assets/css/variables.css">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/frontend.css">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div id="header-root"></div>
+
+  <main class="container section" style="max-width: 900px;">
+    
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: var(--space-xl); flex-wrap:wrap; gap:16px;">
+      <div>
+        <h1>Manage my <span class="brand-accent-italic">listings</span></h1>
+        <p style="margin-top:4px;">Edit details, toggle visibility status, or publish pending roommate cards.</p>
+      </div>
+      <a href="post-a-place.html" class="btn btn-primary"><i data-lucide="plus"></i> Add New Listing</a>
+    </div>
+
+    <!-- Active User listings list -->
+    <div id="my-listings-container">
+      <!-- Listings cards go here -->
+    </div>
+
+  </main>
+
+  <div id="footer-root"></div>
+
+  <!-- Shared JS files -->
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/nav.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      const db = window.BrownbookData;
+      if (!db) return;
+
+      const container = document.getElementById("my-listings-container");
+      
+      // Filter listings owned by Riya Sharma (the mock student logged in)
+      const myListings = db.listings.filter(l => l.host.name === "Riya Sharma");
+
+      function renderMyListings() {
+        if (myListings.length === 0) {
+          container.innerHTML = `
+            <div class="empty-state">
+              <div class="empty-state-icon">
+                <i data-lucide="home" style="width: 32px; height: 32px;"></i>
+              </div>
+              <h3>You haven't posted any listings yet</h3>
+              <p style="margin-bottom:12px;">Share your room available, lease pool request, or roommate search with the community.</p>
+              <a href="post-a-place.html" class="btn btn-primary">Create Your First Post</a>
+            </div>
+          `;
+        } else {
+          container.innerHTML = myListings.map(listing => {
+            const area = db.neighborhoods.find(n => n.id === listing.neighborhoodId);
+            return `
+              <div class="listing-card fade-in" id="mylist-${listing.id}" style="border-color:var(--color-border-soft);">
+                <div class="listing-card-img-wrapper" style="width:200px;">
+                  <img src="${listing.images[0]}" alt="${listing.title}" class="listing-card-img">
+                </div>
+                
+                <div class="listing-card-info" style="padding:var(--space-md);">
+                  <div>
+                    <div class="listing-card-top">
+                      <div class="listing-card-rent" style="font-size:1.25rem;">$${listing.rent}<span style="font-size:0.8rem;">/month</span></div>
+                      <span class="badge ${listing.verifiedStatus === 'verified' ? 'badge-verified' : 'badge-primary'}">
+                        ${listing.verifiedStatus === 'verified' ? 'Active & Verified' : 'Under Review'}
+                      </span>
+                    </div>
+                    
+                    <h3 class="listing-card-title" style="font-size:1.05rem; margin-top:4px;">
+                      <a href="listing-details.html?id=${listing.id}">${listing.title}</a>
+                    </h3>
+                    <p style="font-size:0.8rem; color:var(--color-text-muted); margin-bottom:8px;"><i data-lucide="map-pin" style="width:12px;height:12px;display:inline-block;"></i> ${area ? area.name : 'Boston'}, Address: ${listing.address}</p>
+                  </div>
+
+                  <div style="display:flex; justify-content:flex-end; gap:8px; border-top:1px solid rgba(220, 211, 184, 0.4); padding-top:10px;">
+                    <a href="post-room-form.html" class="btn btn-ghost" style="padding:6px 12px; font-size:0.8rem;"><i data-lucide="edit-3" style="width:14px;"></i> Edit</a>
+                    <button class="btn btn-outline delete-listing-btn" data-list-id="${listing.id}" style="padding:6px 12px; font-size:0.8rem; border-color:var(--color-danger); color:var(--color-danger);"><i data-lucide="trash-2" style="width:14px;"></i> Delete</button>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join("");
+
+          // Set up delete actions
+          const deleteBtns = container.querySelectorAll(".delete-listing-btn");
+          deleteBtns.forEach(btn => {
+            btn.addEventListener("click", function() {
+              const listId = btn.getAttribute("data-list-id");
+              if (confirm("Are you sure you want to delete this listing? (Mock operation)")) {
+                const card = document.getElementById(`mylist-${listId}`);
+                if (card) {
+                  card.style.opacity = "0.3";
+                  setTimeout(() => {
+                    card.remove();
+                    // Remove from list array
+                    const index = myListings.findIndex(l => l.id === listId);
+                    if (index > -1) myListings.splice(index, 1);
+                    renderMyListings(); // Redraw check for empty state
+                    if (window.showToast) window.showToast("Listing removed successfully.", "success");
+                  }, 500);
+                }
+              }
+            });
+          });
+        }
+
+        if (typeof lucide !== "undefined") {
+          lucide.createIcons();
+        }
+      }
+
+      renderMyListings();
+    });
+  </script>
+</body>
+</html>

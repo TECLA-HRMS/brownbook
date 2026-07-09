@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Components Library - Brownbook Housing</title>
+  <!-- CSS Design System -->
+  <link rel="stylesheet" href="../assets/css/variables.css">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/frontend.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body {
+      padding: var(--space-xl) 0;
+    }
+    .comp-section {
+      background-color: var(--color-surface-white);
+      border: var(--border-width-thin) var(--border-style) var(--color-border-soft);
+      border-radius: var(--border-radius-lg);
+      padding: var(--space-xl);
+      margin-bottom: var(--space-xl);
+    }
+    .comp-section-title {
+      border-bottom: 2px solid var(--color-border-soft);
+      padding-bottom: var(--space-xs);
+      margin-bottom: var(--space-lg);
+      text-transform: uppercase;
+      font-size: 1.25rem;
+      letter-spacing: 0.05em;
+    }
+    .comp-gallery {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="container">
+    <div style="text-align: center; margin-bottom: var(--space-xxl);">
+      <h1 style="font-size: 3rem;">Design System <span class="brand-accent-italic">Library</span></h1>
+      <p style="font-size: 1.1rem; max-width: 600px; margin: 12px auto 0 auto;">Living documentation of the Brownbook UI system, buttons, badges, forms, maps, and admin-specific layout states.</p>
+    </div>
+
+    <!-- 1. BUTTONS -->
+    <section class="comp-section">
+      <h2 class="comp-section-title">Buttons</h2>
+      <div class="comp-gallery">
+        <button class="btn btn-primary">Primary Button</button>
+        <button class="btn btn-secondary">Secondary Gold</button>
+        <button class="btn btn-outline">Outline Button</button>
+        <button class="btn btn-ghost">Ghost Link</button>
+        <button class="btn btn-disabled" disabled>Disabled Button</button>
+        <button class="btn btn-primary btn-loading">Loading</button>
+      </div>
+    </section>
+
+    <!-- 2. BADGES & AVATARS -->
+    <section class="comp-section">
+      <h2 class="comp-section-title">Badges & Avatars</h2>
+      <div style="display:flex; flex-direction:column; gap:20px;">
+        <div class="comp-gallery">
+          <span class="badge badge-verified"><i data-lucide="shield-check" style="width:14px;height:14px;"></i> Verified Student</span>
+          <span class="badge badge-primary">Private Room</span>
+          <span class="badge badge-gold">Vegetarian Diet</span>
+        </div>
+        <div class="comp-gallery">
+          <div class="avatar-wrapper">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" alt="Avatar" class="avatar-img">
+            <div class="avatar-badge"><i data-lucide="check" style="width:10px;height:10px;"></i></div>
+          </div>
+          <div class="avatar-wrapper" style="width: 64px; height: 64px;">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80" alt="Avatar" class="avatar-img">
+            <div class="avatar-badge" style="width:20px; height:20px; bottom:-4px; right:-4px;"><i data-lucide="check" style="width:12px;height:12px;"></i></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. FORM INPUTS -->
+    <section class="comp-section">
+      <h2 class="comp-section-title">Form Controls</h2>
+      <div style="display:grid; grid-template-columns:1fr; gap:20px; max-width: 600px;">
+        <div class="form-group">
+          <label class="form-label">Text Input</label>
+          <input type="text" class="form-control" placeholder="Enter campus name...">
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label">Drop-down Select</label>
+          <select class="form-control">
+            <option>Select Budget Option</option>
+            <option>$500 - $800</option>
+            <option>$800 - $1200</option>
+            <option>$1200+</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Lifestyle Pill Selectors (Pills Toggles)</label>
+          <div class="pills-group">
+            <input type="checkbox" id="pill-veg" class="pill-checkbox">
+            <label for="pill-veg" class="pill-label">No Smoking</label>
+
+            <input type="checkbox" id="pill-nonveg" class="pill-checkbox" checked>
+            <label for="pill-nonveg" class="pill-label">Vegetarian Only</label>
+
+            <input type="checkbox" id="pill-study" class="pill-checkbox">
+            <label for="pill-study" class="pill-label">Study Focused</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Custom Checkboxes & Radios</label>
+          <div style="display:flex; gap: 20px;">
+            <label class="custom-choice">
+              <input type="checkbox" checked>
+              <div class="choice-indicator"></div>
+              <span>Keep details private</span>
+            </label>
+            <label class="custom-choice">
+              <input type="radio" name="gender-example" checked>
+              <div class="choice-indicator"></div>
+              <span>Male roommates only</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">File Dropzone (.edu Verification)</label>
+          <div class="file-dropzone">
+            <i data-lucide="upload-cloud" style="width:36px; height:36px; color:var(--color-brand-brown); margin-bottom:8px;"></i>
+            <p style="font-weight:600; color:var(--color-text-near-black);">Upload Student ID Card / I-20</p>
+            <p style="font-size:0.8rem;">Drag and drop PDF/JPG here, up to 5MB</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. NAVIGATION BREADCRUMBS -->
+    <section class="comp-section">
+      <h2 class="comp-section-title">Breadcrumbs</h2>
+      <div class="breadcrumbs">
+        <a href="index.html">Home</a>
+        <span class="separator"></span>
+        <a href="universities.html">Universities</a>
+        <span class="separator"></span>
+        <span>Northeastern University</span>
+      </div>
+    </section>
+
+    <!-- 5. EMPTY STATES & 404 PATTERNS -->
+    <section class="comp-section">
+      <h2 class="comp-section-title">Empty States Pattern</h2>
+      <div class="empty-state">
+        <div class="empty-state-icon">
+          <i data-lucide="search-x" style="width: 32px; height: 32px;"></i>
+        </div>
+        <h3>No Listings Found</h3>
+        <p>We couldn't find any housing options matching your exact parameters. Try widening your search radius or budget limits.</p>
+        <button class="btn btn-primary" style="margin-top:8px;">Reset Filter Options</button>
+      </div>
+    </section>
+
+    <!-- 6. LOADING SKELETONS -->
+    <section class="comp-section">
+      <h2 class="comp-section-title">Loading Skeletons</h2>
+      <div style="max-width:360px; background:white; border:1px solid var(--color-border-soft); border-radius:var(--border-radius-lg); padding:16px;">
+        <div class="skeleton skeleton-rect" style="height: 180px; margin-bottom: 12px;"></div>
+        <div class="skeleton skeleton-title"></div>
+        <div class="skeleton skeleton-text" style="width: 90%;"></div>
+        <div class="skeleton skeleton-text" style="width: 60%;"></div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:16px;">
+          <div class="skeleton skeleton-circle" style="width:32px; height:32px;"></div>
+          <div class="skeleton skeleton-text" style="width: 80px; height:24px; margin-bottom:0;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. ADMIN PANEL SPECIFIC UI -->
+    <section class="comp-section">
+      <h2 class="comp-section-title">Admin-Specific UI</h2>
+      
+      <div style="display:flex; flex-direction:column; gap:30px;">
+        <!-- Status badges -->
+        <div>
+          <h4 style="margin-bottom:10px;">Status Badge Pills</h4>
+          <div class="comp-gallery">
+            <span class="status-pill status-active">Active</span>
+            <span class="status-pill status-pending">Pending</span>
+            <span class="status-pill status-flagged">Flagged</span>
+          </div>
+        </div>
+
+        <!-- Table View -->
+        <div>
+          <h4 style="margin-bottom:10px;">Data Table Row Hover & Alignment</h4>
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Student ID</th>
+                <th>Name</th>
+                <th>Verification</th>
+                <th style="text-align:right;">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>#ST-928</td>
+                <td>Riya Sharma</td>
+                <td><span class="status-pill status-active">Verified</span></td>
+                <td style="text-align:right;">
+                  <button class="btn btn-ghost" style="padding:4px 8px; font-size:0.8rem;"><i data-lucide="eye" style="width:14px;"></i> View</button>
+                </td>
+              </tr>
+              <tr>
+                <td>#ST-402</td>
+                <td>Sandeep Nair</td>
+                <td><span class="status-pill status-pending">Pending</span></td>
+                <td style="text-align:right;">
+                  <button class="btn btn-ghost" style="padding:4px 8px; font-size:0.8rem;"><i data-lucide="eye" style="width:14px;"></i> View</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      if (typeof lucide !== "undefined") {
+        lucide.createIcons();
+      }
+    });
+  </script>
+</body>
+</html>

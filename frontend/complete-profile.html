@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Complete Profile - Brownbook Housing</title>
+  <!-- CSS Design System -->
+  <link rel="stylesheet" href="../assets/css/variables.css">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/frontend.css">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div id="header-root"></div>
+
+  <main class="auth-wrapper">
+    <div class="auth-card" style="max-width: 550px;">
+      <div class="auth-header">
+        <span class="badge badge-gold" style="margin-bottom:8px;">Step 2: Profile Customization</span>
+        <h1 style="font-size:2rem; font-family:var(--font-sans); font-weight:800; color:var(--color-brand-brown);">Complete your profile</h1>
+        <p style="margin-top:6px;">These details help compatibility calculations for matching room posts and roommate searches.</p>
+      </div>
+
+      <form id="complete-profile-form">
+        <div style="display:grid; grid-template-columns: 1fr; gap:16px; margin-bottom: 20px;">
+          
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px;">
+            <div class="form-group">
+              <label class="form-label" for="profile-course">Course Program / Major</label>
+              <input type="text" id="profile-course" class="form-control" placeholder="e.g. MS in Computer Science" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="profile-hometown">Hometown State (India)</label>
+              <input type="text" id="profile-hometown" class="form-control" placeholder="e.g. Mumbai, Maharashtra" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Dietary Habit</label>
+            <div style="display:flex; gap:16px; margin-top:8px;">
+              <label class="custom-choice">
+                <input type="radio" name="profile-diet" value="Vegetarian" checked>
+                <div class="choice-indicator"></div>
+                <span>Vegetarian</span>
+              </label>
+              <label class="custom-choice">
+                <input type="radio" name="profile-diet" value="Non-Vegetarian">
+                <div class="choice-indicator"></div>
+                <span>Non-Vegetarian Ok</span>
+              </label>
+              <label class="custom-choice">
+                <input type="radio" name="profile-diet" value="Any">
+                <div class="choice-indicator"></div>
+                <span>No Preference</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="profile-bio">Brief Biography</label>
+            <textarea id="profile-bio" class="form-control" rows="3" placeholder="Tell students a bit about your lifestyle, studies, and what kind of flat environment you prefer..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Profile Avatar Picture</label>
+            <div style="display:flex; align-items:center; gap:12px;">
+              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" alt="Default Avatar" style="width:56px; height:56px; border-radius:50%; object-fit:cover; border:2px solid var(--color-accent-gold);">
+              <button type="button" class="btn btn-outline" style="padding:6px 12px; font-size:0.8rem;" id="avatar-upload-btn">Upload Avatar Image</button>
+            </div>
+          </div>
+
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%;">Save and Continue to Dashboard</button>
+      </form>
+    </div>
+  </main>
+
+  <div id="footer-root"></div>
+
+  <!-- Shared JS files -->
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/nav.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      const avatarBtn = document.getElementById("avatar-upload-btn");
+      if (avatarBtn) {
+        avatarBtn.addEventListener("click", function() {
+          if (window.showToast) {
+            window.showToast("Mock photo selected!", "info");
+          }
+        });
+      }
+
+      const form = document.getElementById("complete-profile-form");
+      if (form) {
+        form.addEventListener("submit", function(e) {
+          e.preventDefault();
+          const btn = form.querySelector('button[type="submit"]');
+          btn.classList.add("btn-loading");
+
+          setTimeout(() => {
+            btn.classList.remove("btn-loading");
+            if (window.showToast) {
+              window.showToast("Profile set up completed!", "success");
+            }
+            window.location.href = "index.html";
+          }, 1000);
+        });
+      }
+    });
+  </script>
+</body>
+</html>

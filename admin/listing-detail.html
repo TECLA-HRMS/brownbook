@@ -1,0 +1,37 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audit Listing - Admin Panel</title>
+  <link rel="stylesheet" href="../assets/css/variables.css">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div class="admin-layout">
+    <div id="admin-sidebar-root"></div>
+    <main class="admin-main">
+      <div id="admin-topbar-root"></div>
+      <div class="admin-content" style="max-width:800px;">
+        <h1 style="margin-bottom:16px;">Listing Moderation Details</h1>
+        <div class="comp-section" style="background-color:white; border-color:var(--color-border-soft);">
+          <div class="flex justify-between align-center" style="margin-bottom:16px; border-bottom:1px solid var(--color-border-soft); padding-bottom:12px;">
+            <div>
+              <h2 style="font-family:var(--font-sans); font-size:1.25rem; font-weight:700;" id="list-title">Listing Title</h2>
+            </div>
+            <span class="status-pill status-active" id="admin-list-status-badge">Active</span>
+          </div>
+          <div style="display:flex; justify-content:flex-end; gap:8px;">
+            <button class="btn btn-outline" style="border-color:var(--color-danger); color:var(--color-danger);" id="admin-flag-btn"><i data-lucide="flag"></i> Flag Listing</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/admin.js"></script>
+</body>
+</html>

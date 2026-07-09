@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up - Brownbook Housing</title>
+  <!-- CSS Design System -->
+  <link rel="stylesheet" href="../assets/css/variables.css">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/frontend.css">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div id="header-root"></div>
+
+  <main class="auth-wrapper">
+    <div class="auth-card">
+      <div class="auth-header">
+        <div class="auth-logo">Brownbook<span>Housing</span></div>
+        <p>Create your account to start matching.</p>
+      </div>
+
+      <form id="signup-form">
+        <!-- Account Type Slider -->
+        <div class="form-group">
+          <label class="form-label">I am registering as a:</label>
+          <div class="pills-group" style="margin-top:4px;">
+            <input type="radio" name="signup-role" id="role-student" value="student" checked>
+            <label for="role-student" class="pill-label" style="width:50%; text-align:center;">Student</label>
+
+            <input type="radio" name="signup-role" id="role-poster" value="landlord">
+            <label for="role-poster" class="pill-label" style="width:50%; text-align:center;">Landlord/Poster</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="signup-name">Full Name</label>
+          <input type="text" id="signup-name" class="form-control" placeholder="e.g. Riya Sharma" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="signup-email">Student Email (.edu) / General Email</label>
+          <input type="email" id="signup-email" class="form-control" placeholder="e.g. riya.s@northeastern.edu" required>
+          <span style="font-size:0.75rem; color:var(--color-text-muted);">Use .edu email for instant student verification.</span>
+        </div>
+
+        <div class="form-group" style="margin-bottom:var(--space-lg);">
+          <label class="form-label" for="signup-pass">Password</label>
+          <input type="password" id="signup-pass" class="form-control" placeholder="Min. 8 characters" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%;">Create Account</button>
+      </form>
+
+      <div style="text-align:center; margin-top:var(--space-md); font-size:0.875rem;">
+        <span style="color:var(--color-text-muted);">Already have an account?</span> 
+        <a href="login.html" style="font-weight:700; color:var(--color-accent-gold);">Sign In</a>
+      </div>
+    </div>
+  </main>
+
+  <div id="footer-root"></div>
+
+  <!-- Shared JS files -->
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/nav.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      const form = document.getElementById("signup-form");
+      if (form) {
+        form.addEventListener("submit", function(e) {
+          e.preventDefault();
+          const btn = form.querySelector('button[type="submit"]');
+          btn.classList.add("btn-loading");
+
+          const isStudent = document.getElementById("role-student").checked;
+
+          setTimeout(() => {
+            btn.classList.remove("btn-loading");
+            if (window.showToast) {
+              window.showToast("Account created successfully!", "success");
+            }
+            if (isStudent) {
+              window.location.href = "verify-student.html";
+            } else {
+              window.location.href = "login.html";
+            }
+          }, 1000);
+        });
+      }
+    });
+  </script>
+</body>
+</html>

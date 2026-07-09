@@ -1,0 +1,54 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Listings - Admin Panel</title>
+  <link rel="stylesheet" href="../assets/css/variables.css">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div class="admin-layout">
+    <div id="admin-sidebar-root"></div>
+    <main class="admin-main">
+      <div id="admin-topbar-root"></div>
+      <div class="admin-content">
+        <h1 style="margin-bottom:16px;">Listing Moderation Desk</h1>
+        <div class="table-tabs">
+          <button class="table-tab-btn listings-tab-btn active" data-filter-type="all">All Listings</button>
+          <button class="table-tab-btn listings-tab-btn" data-filter-type="room">Rooms Available</button>
+          <button class="table-tab-btn listings-tab-btn" data-filter-type="roommate">Roommates seeking Room</button>
+          <button class="table-tab-btn listings-tab-btn" data-filter-type="lease">Lease Together</button>
+        </div>
+        <div class="table-responsive">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th data-sort="string">Title</th>
+                <th data-sort="string">Host</th>
+                <th data-sort="number">Rent/Budget</th>
+                <th>Status</th>
+                <th style="text-align:right;">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-type="room">
+                <td>Private Bedroom in Fenway Brownstone</td>
+                <td>Riya Sharma</td>
+                <td></td>
+                <td><span class="status-pill status-active">Active</span></td>
+                <td style="text-align:right;"><a href="listing-detail.html?id=list-001" class="btn btn-ghost" style="padding:4px 8px; font-size:0.8rem;"><i data-lucide="eye"></i> Audit</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/admin.js"></script>
+</body>
+</html>

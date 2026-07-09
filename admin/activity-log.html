@@ -1,0 +1,29 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audit Logs - Admin Panel</title>
+  <link rel="stylesheet" href="../assets/css/variables.css">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div class="admin-layout">
+    <div id="admin-sidebar-root"></div>
+    <main class="admin-main">
+      <div id="admin-topbar-root"></div>
+      <div class="admin-content" style="max-width:800px;">
+        <h1>Audit Activity Logs</h1>
+        <div class="comp-section" style="background-color:white; border-color:var(--color-border-soft); margin-top:16px;">
+          <ul class="activity-stream" id="activity-logs-list"></ul>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/admin.js"></script>
+</body>
+</html>

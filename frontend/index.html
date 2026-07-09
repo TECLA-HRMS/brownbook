@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brownbook Housing - Indian Student Accommodation Portal</title>
+  <!-- CSS Design System -->
+  <link rel="stylesheet" href="../assets/css/variables.css">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/frontend.css">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body id="home-page">
+  <div id="header-root"></div>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container">
+      <h1 class="hero-title">Find your student housing, matched with <span class="brand-accent-italic">verified roommates</span>.</h1>
+      <p class="hero-subtitle">The editorial-grade marketplace designed exclusively for Indian international students moving to the United States. Secure your lease before landing.</p>
+      <div style="display:flex; justify-content:flex-start; gap:var(--space-md); flex-wrap:wrap; margin-top:var(--space-md);">
+        <a href="find-a-place.html" class="btn btn-primary">Find a Place</a>
+        <a href="post-a-place.html" class="btn btn-secondary">Post a Listing</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Embedded Search Preview -->
+  <section class="section">
+    <div class="container" style="max-width: 900px; background-color: var(--color-surface-white); padding: var(--space-xl); border: var(--border-width-thin) var(--border-style) var(--color-border-soft); border-radius: var(--border-radius-lg); box-shadow: var(--shadow-lg); transform: translateY(-20px);">
+      <h2 style="font-family: var(--font-sans); font-size:1.1rem; font-weight:700; color:var(--color-brand-brown); margin-bottom:12px; text-transform:uppercase; letter-spacing:0.05em; text-align:center;">Search Your Campus Direct</h2>
+      <form action="find-a-place.html" method="GET" style="display:grid; grid-template-columns:1fr; gap:16px; align-items:flex-end;">
+        <div style="display:grid; grid-template-columns: 1fr; gap:16px;">
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label">University / College</label>
+            <select class="form-control" name="uni" id="hero-uni-select">
+              <option value="all">All Universities</option>
+              <option value="neu">Northeastern University (NEU)</option>
+              <option value="bu">Boston University (BU)</option>
+              <option value="harvard">Harvard University</option>
+              <option value="mit">Massachusetts Institute of Technology</option>
+              <option value="nyu">New York University (NYU)</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;"><i data-lucide="search" style="width:16px;"></i> Browse Housing Options</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Pick Your Campus Section -->
+  <section class="section section-alternate">
+    <div class="container">
+      <div style="text-align: center; margin-bottom: var(--space-xl);">
+        <h2>Pick your <span class="brand-accent-italic">campus guide</span></h2>
+        <p>Explore rent ranges, neighborhood safety ratings, grocery hubs, and commute indexes.</p>
+      </div>
+
+      <div class="carousel-wrapper">
+        <button class="carousel-btn carousel-btn-prev" id="prev-btn" aria-label="Previous"><i data-lucide="chevron-left"></i></button>
+        <div class="carousel-container" id="campus-carousel-container">
+          <!-- Dynamic rendering from data.js -->
+        </div>
+        <button class="carousel-btn carousel-btn-next" id="next-btn" aria-label="Next"><i data-lucide="chevron-right"></i></button>
+      </div>
+
+      <div style="text-align:center; margin-top:var(--space-lg);">
+        <a href="universities.html" class="btn btn-outline">Explore All University Guides</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works Section -->
+  <section class="section">
+    <div class="container">
+      <div style="text-align: center; margin-bottom: var(--space-xxl);">
+        <h2>How Brownbook <span class="brand-accent-italic">protects you</span></h2>
+        <p>A safe, student-focused leasing workflow built to bypass expensive brokers.</p>
+      </div>
+
+      <div class="how-it-works-step">
+        <div>
+          <span class="step-number">01</span>
+          <h3 style="margin-top:12px;">Sign Up & Verify Your .edu</h3>
+          <p style="margin-top:8px;">Submit your university admission letter or .edu email address. We verify every student profile to ensure zero scams. Look for the brown verified tick.</p>
+          <a href="signup.html" class="btn btn-ghost" style="padding-left:0; margin-top:12px;">Verify student status <i data-lucide="arrow-right" style="width:14px;"></i></a>
+        </div>
+        <div>
+          <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80" alt="Students studying together" class="step-image">
+        </div>
+      </div>
+
+      <div class="how-it-works-step">
+        <div>
+          <span class="step-number">02</span>
+          <h3 style="margin-top:12px;">Match by Lifestyle & Food</h3>
+          <p style="margin-top:8px;">Search roommates based on dietary habits (veg/non-veg ok), native Indian state hometowns, program courses, and sleeping habits. Say goodbye to lifestyle clashes.</p>
+          <a href="find-a-place.html" class="btn btn-ghost" style="padding-left:0; margin-top:12px;">Search roommates <i data-lucide="arrow-right" style="width:14px;"></i></a>
+        </div>
+        <div>
+          <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=800&q=80" alt="Cooking in kitchen" class="step-image">
+        </div>
+      </div>
+
+      <div class="how-it-works-step">
+        <div>
+          <span class="step-number">03</span>
+          <h3 style="margin-top:12px;">Lease Securely Together</h3>
+          <p style="margin-top:8px;">Explore active apartments, chat directly with verified student tenants transferring their leases, or pair up with incoming batchmates to lease a new apartment together.</p>
+          <a href="post-a-place.html" class="btn btn-ghost" style="padding-left:0; margin-top:12px;">Post listing <i data-lucide="arrow-right" style="width:14px;"></i></a>
+        </div>
+        <div>
+          <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=800&q=80" alt="Apartment living room" class="step-image">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="section section-alternate">
+    <div class="container">
+      <div style="text-align: center; margin-bottom: var(--space-xl);">
+        <h2>Loved by Indian <span class="brand-accent-italic">international grads</span></h2>
+        <p>Real stories of students who found comfortable housing and friendly roommates.</p>
+      </div>
+
+      <div class="grid grid-3">
+        <div class="testimonial-card">
+          <div class="testimonial-quote">"Being a pure vegetarian from Mumbai, I was terrified of sharing a kitchen. Through Brownbook, I matched with two senior girls at NEU who are also veg. Best decision ever!"</div>
+          <div class="testimonial-user">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" alt="User avatar" class="testimonial-avatar">
+            <div>
+              <div style="font-weight:700; color:var(--color-text-near-black);">Riya Sharma</div>
+              <div style="font-size:0.8rem; color:var(--color-text-muted);">Northeastern University, MSCS</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-quote">"Finding budget housing in Mission Hill from Hyderabad was almost impossible. Finding roommates who understood my schedule was a breeze on this site."</div>
+          <div class="testimonial-user">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80" alt="User avatar" class="testimonial-avatar">
+            <div>
+              <div style="font-weight:700; color:var(--color-text-near-black);">Siddharth Rao</div>
+              <div style="font-size:0.8rem; color:var(--color-text-muted);">Northeastern University, MSIS</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-quote">"Co-signed a 2-BHK lease in Allston with a roommate I met on Brownbook. We aligned on cleanliness rules beforehand, so we have zero friction."</div>
+          <div class="testimonial-user">
+            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=150&q=80" alt="User avatar" class="testimonial-avatar">
+            <div>
+              <div style="font-weight:700; color:var(--color-text-near-black);">Varun Malhotra</div>
+              <div style="font-size:0.8rem; color:var(--color-text-muted);">Boston University, MBA</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Coming Soon Waitlist Section -->
+  <section class="section">
+    <div class="container" style="max-width: 600px; text-align: center;">
+      <h2>Universities <span class="brand-accent-italic">Rolling Out</span></h2>
+      <p style="margin-top: 8px; margin-bottom: 24px;">Moving to a university outside Boston or NYC? Join our waiting list. We verify student emails and open up cities once we hit 200+ signups.</p>
+      
+      <form id="waitlist-form" style="display:flex; flex-direction:column; gap:12px;">
+        <input type="email" class="form-control" placeholder="Enter your student email (.edu)..." required>
+        <select class="form-control" required>
+          <option value="">Select Target University</option>
+          <option value="usc">University of Southern California (USC)</option>
+          <option value="asu">Arizona State University (ASU)</option>
+          <option value="utd">University of Texas at Dallas (UTD)</option>
+          <option value="sjsu">San Jose State University (SJSU)</option>
+        </select>
+        <button type="submit" class="btn btn-primary">Join Waitlist Queue</button>
+      </form>
+    </div>
+  </section>
+
+  <div id="footer-root"></div>
+
+  <!-- Shared JS files -->
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/nav.js"></script>
+
+  <script>
+    // Carousel rendering logic
+    document.addEventListener("DOMContentLoaded", function() {
+      const db = window.BrownbookData;
+      const carousel = document.getElementById("campus-carousel-container");
+      if (carousel && db) {
+        carousel.innerHTML = db.universities.map(uni => `
+          <div class="uni-card">
+            <img src="${uni.image}" alt="${uni.name}" class="uni-card-img">
+            <div class="uni-card-content">
+              <h3 class="uni-card-title">${uni.name}</h3>
+              <p style="font-size:0.85rem; margin-bottom:12px;"><i data-lucide="map-pin" style="width:12px;height:12px;display:inline;"></i> ${uni.city}, ${uni.state}</p>
+              
+              <div class="uni-stat">Avg. Rent: <span>$${uni.stats.avgRent}/mo</span></div>
+              <div class="uni-stat">Safety Grade: <span>${uni.stats.safetyRating}/5.0</span></div>
+              <div class="uni-stat">Indian Students: <span>${uni.stats.indianStudentCount}</span></div>
+              
+              <a href="university-details.html?id=${uni.id}" class="btn btn-outline" style="width:100%; margin-top:12px; font-size:0.8rem; padding:8px;">View Campus Guide</a>
+            </div>
+          </div>
+        `).join("");
+        
+        if (typeof lucide !== "undefined") {
+          lucide.createIcons();
+        }
+      }
+
+      // Hook carousel nav buttons
+      const prevBtn = document.getElementById("prev-btn");
+      const nextBtn = document.getElementById("next-btn");
+      if (prevBtn && nextBtn && carousel) {
+        prevBtn.addEventListener("click", () => carousel.scrollBy({ left: -300, behavior: 'smooth' }));
+        nextBtn.addEventListener("click", () => carousel.scrollBy({ left: 300, behavior: 'smooth' }));
+      }
+
+      // Handle waitlist submission toast
+      const waitlistForm = document.getElementById("waitlist-form");
+      if (waitlistForm) {
+        waitlistForm.addEventListener("submit", function(e) {
+          e.preventDefault();
+          const btn = waitlistForm.querySelector('button[type="submit"]');
+          btn.classList.add("btn-loading");
+          setTimeout(() => {
+            btn.classList.remove("btn-loading");
+            if (window.showToast) {
+              window.showToast("Success! You've been added to the waiting list.", "success");
+            }
+            waitlistForm.reset();
+          }, 1000);
+        });
+      }
+    });
+  </script>
+</body>
+</html>

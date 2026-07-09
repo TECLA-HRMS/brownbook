@@ -1,0 +1,75 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>University Housing Guides - Brownbook Housing</title>
+  <link rel="stylesheet" href="../assets/css/variables.css">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/frontend.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div id="header-root"></div>
+  <main class="container section">
+    <div style="text-align: center; margin-bottom: var(--space-xl);">
+      <h1>University Housing <span class="brand-accent-italic">Guides</span></h1>
+      <p>Detailed guides on rent indexes, safety zones, Indian grocery hubs, and commute times.</p>
+    </div>
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:24px; flex-wrap:wrap;">
+      <input type="text" id="uni-search" class="form-control" placeholder="Search by university name..." style="max-width:300px;">
+      <select id="uni-state-filter" class="form-control" style="max-width:200px;">
+        <option value="all">All States</option>
+        <option value="Massachusetts">Massachusetts</option>
+        <option value="New York">New York</option>
+      </select>
+    </div>
+    <div class="grid grid-3" id="uni-grid"></div>
+  </main>
+  <div id="footer-root"></div>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/nav.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      const db = window.BrownbookData;
+      const grid = document.getElementById("uni-grid");
+      const search = document.getElementById("uni-search");
+      const filter = document.getElementById("uni-state-filter");
+
+      function render() {
+        const query = search.value.toLowerCase();
+        const state = filter.value;
+
+        const filtered = db.universities.filter(u => {
+          if (query && !u.name.toLowerCase().includes(query)) return false;
+          if (state !== 'all' && u.state !== state) return false;
+          return true;
+        });
+
+        grid.innerHTML = filtered.map(uni => 
+          <div class="uni-card">
+            <img src="" alt="" class="uni-card-img">
+            <div class="uni-card-content">
+              <h3 class="uni-card-title"></h3>
+              <p style="font-size:0.85rem; margin-bottom:12px;"><i data-lucide="map-pin" style="width:12px;height:12px;display:inline;"></i> , </p>
+              <div class="uni-stat">Avg. Rent: <span>{uni.stats.avgRent}/mo</span></div>
+              <div class="uni-stat">Safety Grade: <span>/5.0</span></div>
+              <div class="uni-stat">Indian Students: <span></span></div>
+              <a href="university-details.html?id=" class="btn btn-outline" style="width:100%; margin-top:12px; font-size:0.8rem; padding:8px;">View Campus Guide</a>
+            </div>
+          </div>
+        ).join("");
+        if (typeof lucide !== "undefined") lucide.createIcons();
+      }
+
+      search.addEventListener("input", render);
+      filter.addEventListener("change", render);
+      render();
+    });
+  </script>
+</body>
+</html>

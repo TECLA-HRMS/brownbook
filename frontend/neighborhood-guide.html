@@ -1,0 +1,106 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neighborhood Housing Guide - Brownbook Housing</title>
+  <link rel="stylesheet" href="../assets/css/variables.css">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/frontend.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div id="header-root"></div>
+  <main class="container section">
+    <div class="breadcrumbs">
+      <a href="index.html">Home</a>
+      <span class="separator"></span>
+      <a href="find-a-place.html">Find a Place</a>
+      <span class="separator"></span>
+      <span id="hood-name-bread">Neighborhood</span>
+    </div>
+
+    <div class="grid grid-2 align-center gap-lg" style="margin-bottom:var(--space-xl);">
+      <div>
+        <h1 id="hood-title">Neighborhood Name</h1>
+        <p style="font-size:1.15rem; margin-top:8px;" id="hood-vibe">Vibe</p>
+        <p style="margin-top:12px; line-height:1.6;" id="hood-desc"></p>
+        <div style="display:flex; gap:16px; margin-top:20px; border-top:1px solid var(--color-border-soft); padding-top:20px;">
+          <div>
+            <span style="font-size:0.75rem; color:var(--color-text-muted); text-transform:uppercase;">Avg rent index</span>
+            <h3 style="font-size:1.5rem; color:var(--color-brand-brown); margin-top:2px;" id="hood-rent">/mo</h3>
+          </div>
+          <div>
+            <span style="font-size:0.75rem; color:var(--color-text-muted); text-transform:uppercase;">Safety rating</span>
+            <h3 style="font-size:1.5rem; color:var(--color-brand-brown); margin-top:2px;" id="hood-safety">0/5 â˜…</h3>
+          </div>
+          <div>
+            <span style="font-size:0.75rem; color:var(--color-text-muted); text-transform:uppercase;">Walk Score</span>
+            <h3 style="font-size:1.5rem; color:var(--color-brand-brown); margin-top:2px;" id="hood-walk">0/100</h3>
+          </div>
+        </div>
+      </div>
+      <div>
+        <img src="" alt="Neighborhood view" id="hood-img" style="width:100%; height:320px; object-fit:cover; border-radius:var(--border-radius-lg); box-shadow:var(--shadow-lg);">
+      </div>
+    </div>
+
+    <div style="background-color:var(--color-surface-white); border:1px solid var(--color-border-soft); border-radius:var(--border-radius-lg); padding:var(--space-xl); margin-bottom:var(--space-xl);">
+      <h2 style="font-size:1.35rem; margin-bottom:16px;"><i data-lucide="train" style="width:20px; color:var(--color-accent-gold); vertical-align:middle;"></i> Campus Commute Breakdown</h2>
+      <div class="grid grid-3">
+        <div class="transit-card">
+          <div class="transit-icon"><i data-lucide="navigation"></i></div>
+          <div>
+            <h4 style="font-family:var(--font-sans); font-size:1rem; font-weight:700;">Walk to Snell Library</h4>
+            <p style="font-size:1.25rem; font-weight:700; color:var(--color-brand-brown); margin-top:2px;" id="comm-walk">0 mins</p>
+          </div>
+        </div>
+        <div class="transit-card">
+          <div class="transit-icon"><i data-lucide="train"></i></div>
+          <div>
+            <h4 style="font-family:var(--font-sans); font-size:1rem; font-weight:700;">Subway Train (Orange/Green)</h4>
+            <p style="font-size:1.25rem; font-weight:700; color:var(--color-brand-brown); margin-top:2px;" id="comm-subway">0 mins</p>
+          </div>
+        </div>
+        <div class="transit-card">
+          <div class="transit-icon"><i data-lucide="bike"></i></div>
+          <div>
+            <h4 style="font-family:var(--font-sans); font-size:1rem; font-weight:700;">Bluebikes Cycling</h4>
+            <p style="font-size:1.25rem; font-weight:700; color:var(--color-brand-brown); margin-top:2px;" id="comm-bike">0 mins</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <div id="footer-root"></div>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/nav.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      const db = window.BrownbookData;
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get("id") || "fenway";
+      const n = db.neighborhoods.find(item => item.id === id) || db.neighborhoods[0];
+
+      document.getElementById("hood-name-bread").textContent = n.name;
+      document.getElementById("hood-title").textContent = n.name;
+      document.getElementById("hood-vibe").textContent = n.vibe;
+      document.getElementById("hood-desc").textContent = n.description;
+      document.getElementById("hood-rent").textContent = $/mo;
+      document.getElementById("hood-safety").textContent = ${n.safetyScore}/5 â˜…;
+      document.getElementById("hood-walk").textContent = n.walkScore;
+      document.getElementById("hood-img").src = n.image;
+
+      document.getElementById("comm-walk").textContent = n.commuteDetails.walk;
+      document.getElementById("comm-subway").textContent = n.commuteDetails.subway;
+      document.getElementById("comm-bike").textContent = n.commuteDetails.bike;
+
+      if (typeof lucide !== "undefined") lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

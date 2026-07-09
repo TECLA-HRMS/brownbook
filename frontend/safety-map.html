@@ -1,0 +1,48 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Safety Maps - Brownbook Housing</title>
+  <link rel="stylesheet" href="../assets/css/variables.css">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/frontend.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div id="header-root"></div>
+  <main class="container section">
+    <div style="text-align:center; margin-bottom:var(--space-xl);">
+      <h1>Neighborhood <span class="brand-accent-italic">Safety Map</span></h1>
+      <p>Interactive zones showing student-moderated safety alerts near college borders.</p>
+    </div>
+    <div style="background-color:var(--color-surface-white); border:1px solid var(--color-border-soft); border-radius:var(--border-radius-lg); padding:var(--space-xl); box-shadow:var(--shadow-md); margin-bottom:var(--space-xl);">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
+        <div class="safety-legend">
+          <div class="legend-item"><div class="legend-color safety-high"></div><span>Safe Zone</span></div>
+          <div class="legend-item"><div class="legend-color safety-medium"></div><span>Standard Caution</span></div>
+          <div class="legend-item"><div class="legend-color safety-low"></div><span>Avoid After Dark</span></div>
+        </div>
+        <button class="btn btn-outline" onclick="if(window.showToast) window.showToast('Re-coloring map safety metrics...', 'success');" style="padding:6px 12px; font-size:0.8rem;">Color by Safety Score</button>
+      </div>
+
+      <div style="position:relative; width:100%; height:450px; border-radius:var(--border-radius-lg); overflow:hidden; border:1px solid var(--color-border-soft);">
+        <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=1000&q=80" alt="Map outline" style="width:100%; height:100%; object-fit:cover;">
+        <div class="safety-high" style="position:absolute; top:10%; left:20%; width:200px; height:150px; border-radius:40% 60% 60% 40%;"></div>
+        <div class="safety-medium" style="position:absolute; top:35%; left:45%; width:160px; height:140px; border-radius:50% 50% 30% 70%;"></div>
+        <div class="safety-low" style="position:absolute; top:55%; left:15%; width:120px; height:110px; border-radius:20% 80% 40% 60%;"></div>
+        <div class="map-pin" style="top:25%; left:30%;">Snell Library</div>
+        <div class="map-pin" style="top:45%; left:55%;">Mission Hill</div>
+        <div class="map-pin" style="top:15%; left:75%;">Back Bay</div>
+      </div>
+    </div>
+  </main>
+  <div id="footer-root"></div>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Message Requests Inbox - Brownbook Housing</title>
+  <link rel="stylesheet" href="../assets/css/variables.css">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/frontend.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div id="header-root"></div>
+  <main class="container section" style="max-width:700px;">
+    <h1 style="margin-bottom:8px;">Message <span class="brand-accent-italic">Requests</span></h1>
+    <p style="margin-bottom:24px;">Incoming message requests from students outside your match profiles.</p>
+    <div class="comp-section">
+      <div style="display:flex; justify-content:space-between; align-items:center; padding:12px; border-bottom:1px solid var(--color-border-soft);">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <img src="https://images.unsplash.com/photo-1566492031773-4f4e44671857?auto=format&fit=crop&w=150&q=80" alt="avatar" style="width:40px; height:40px; border-radius:50%;">
+          <div>
+            <h4 style="font-family:var(--font-sans); font-size:0.95rem; font-weight:700;">Rajesh Kumar</h4>
+            <p style="font-size:0.8rem; color:var(--color-text-muted);">Requesting to chat about: Allston Room roommate pool.</p>
+          </div>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-primary" style="padding:6px 12px; font-size:0.75rem;" onclick="this.parentElement.parentElement.remove(); if(window.showToast) window.showToast('Request approved!', 'success');">Approve</button>
+          <button class="btn btn-outline" style="padding:6px 12px; font-size:0.75rem; border-color:var(--color-danger); color:var(--color-danger);" onclick="this.parentElement.parentElement.remove(); if(window.showToast) window.showToast('Request dismissed.', 'info');">Decline</button>
+        </div>
+      </div>
+    </div>
+  </main>
+  <div id="footer-root"></div>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/nav.js"></script>
+</body>
+</html>

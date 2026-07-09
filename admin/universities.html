@@ -1,0 +1,47 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Universities - Admin Panel</title>
+  <link rel="stylesheet" href="../assets/css/variables.css">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div class="admin-layout">
+    <div id="admin-sidebar-root"></div>
+    <main class="admin-main">
+      <div id="admin-topbar-root"></div>
+      <div class="admin-content">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+          <h1>University Guides</h1>
+          <a href="university-form.html" class="btn btn-primary"><i data-lucide="plus"></i> Add University</a>
+        </div>
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>City</th>
+              <th style="text-align:right;">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Northeastern University</td>
+              <td>Boston</td>
+              <td style="text-align:right;">
+                <a href="university-form.html?id=neu" class="btn btn-ghost" style="padding:4px 8px; font-size:0.8rem;"><i data-lucide="edit"></i> Edit</a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/admin.js"></script>
+</body>
+</html>

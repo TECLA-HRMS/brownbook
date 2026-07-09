@@ -1,0 +1,74 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Profile Details - Brownbook Housing</title>
+  <link rel="stylesheet" href="../assets/css/variables.css">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/frontend.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div id="header-root"></div>
+  <section class="profile-hero">
+    <div class="container flex align-center gap-lg">
+      <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" alt="Student Profile Avatar" class="profile-avatar-large">
+      <div>
+        <h1 style="font-size:2rem; font-family:var(--font-sans); font-weight:800;">Riya Sharma <i data-lucide="check-circle" style="color:var(--color-accent-gold); fill:white; width:20px; height:20px; display:inline-block; vertical-align:middle;"></i></h1>
+        <p style="color:#dfd2be; font-size:1.05rem;">Master of Computer Science (MSCS) &bull; Northeastern University</p>
+      </div>
+    </div>
+  </section>
+  <main class="container section">
+    <div class="profile-layout">
+      <aside>
+        <div class="sidebar-box" style="position:static; margin-top:0;">
+          <h3 style="font-family:var(--font-sans); font-size:1rem; font-weight:700; margin-bottom:12px;">Match Info</h3>
+          <div style="font-size:0.85rem; display:flex; flex-direction:column; gap:10px;">
+            <div><span style="color:var(--color-text-muted);">Hometown:</span> <strong style="display:block; color:var(--color-text-near-black);">Mumbai, Maharashtra</strong></div>
+            <div><span style="color:var(--color-text-muted);">Diet Habit:</span> <strong style="display:block; color:var(--color-text-near-black);">Pure Vegetarian</strong></div>
+            <div><span style="color:var(--color-text-muted);">Verified Email:</span> <strong style="display:block; color:var(--color-text-near-black);">riya.s@northeastern.edu</strong></div>
+          </div>
+          <a href="edit-profile.html" class="btn btn-outline" style="width:100%; margin-top:16px; font-size:0.8rem; padding:6px;">Edit Profile Card</a>
+        </div>
+      </aside>
+      <div>
+        <div class="details-content-box">
+          <h2 style="font-size:1.35rem; margin-bottom:10px;">About Me</h2>
+          <p style="line-height:1.6; color:var(--color-text-muted);">I am an incoming MSCS student at NEU starting Fall 2026. I am clean, quiet, and a vegetarian. On weekends I love cooking, reading, and looking for new bakeries in Fenway.</p>
+        </div>
+        <div style="margin-top:24px;">
+          <h2 style="font-size:1.35rem; margin-bottom:16px;">Active Listings</h2>
+          <div id="student-listings"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <div id="footer-root"></div>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/nav.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      const db = window.BrownbookData;
+      const list = document.getElementById("student-listings");
+      if(list && db) {
+        const items = db.listings.filter(l => l.host.name === "Riya Sharma");
+        list.innerHTML = items.map(sim => 
+          <div class="listing-card">
+            <img src="" alt="" style="width:150px; object-fit:cover;">
+            <div class="listing-card-info">
+              <h3 class="listing-card-title"><a href="listing-details.html?id="></a></h3>
+              <div class="listing-card-rent" style="font-size:1.15rem;">{sim.rent}/mo</div>
+            </div>
+          </div>
+        ).join("");
+      }
+    });
+  </script>
+</body>
+</html>

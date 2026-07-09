@@ -1,0 +1,61 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Profile Details - Brownbook Housing</title>
+  <link rel="stylesheet" href="../assets/css/variables.css">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/frontend.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div id="header-root"></div>
+  <main class="container section" style="max-width:600px;">
+    <h1 style="margin-bottom:8px;">Edit <span class="brand-accent-italic">Profile</span></h1>
+    <p style="margin-bottom:24px;">Update details shown to other students in compatibility searches.</p>
+    
+    <form id="edit-profile-form" class="comp-section">
+      <div class="form-group">
+        <label class="form-label" for="edit-name">Full Name</label>
+        <input type="text" id="edit-name" class="form-control" value="Riya Sharma" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="edit-course">Course/Program</label>
+        <input type="text" id="edit-course" class="form-control" value="Master of Computer Science (MSCS)" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="edit-hometown">Hometown State (India)</label>
+        <input type="text" id="edit-hometown" class="form-control" value="Mumbai, Maharashtra" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="edit-bio">Biography</label>
+        <textarea id="edit-bio" class="form-control" rows="4">I am an incoming MSCS student at NEU starting Fall 2026. I am clean, quiet, and a vegetarian. On weekends I love cooking, reading, and looking for new bakeries in Fenway.</textarea>
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:20px;">
+        <a href="profile-student.html" class="btn btn-ghost">Cancel</a>
+        <button type="submit" class="btn btn-primary">Save Changes</button>
+      </div>
+    </form>
+  </main>
+  <div id="footer-root"></div>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/nav.js"></script>
+  <script>
+    document.getElementById("edit-profile-form").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const btn = this.querySelector('button[type="submit"]');
+      btn.classList.add("btn-loading");
+      setTimeout(() => {
+        btn.classList.remove("btn-loading");
+        if(window.showToast) window.showToast("Changes saved successfully!", "success");
+        setTimeout(() => window.location.href = "profile-student.html", 800);
+      }, 1000);
+    });
+  </script>
+</body>
+</html>

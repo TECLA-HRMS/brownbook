@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Listing Details - Brownbook Housing</title>
+  <!-- CSS Design System -->
+  <link rel="stylesheet" href="../assets/css/variables.css">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/frontend.css">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body id="listing-details-page">
+  <div id="header-root"></div>
+
+  <main class="container section">
+    
+    <!-- Dynamic Breadcrumbs -->
+    <div class="breadcrumbs" id="details-breadcrumbs">
+      <a href="index.html">Home</a>
+      <span class="separator"></span>
+      <a href="find-a-place.html">Find a Place</a>
+      <span class="separator"></span>
+      <span id="breadcrumb-area">Area</span>
+      <span class="separator"></span>
+      <span id="breadcrumb-title" style="font-weight:700;">Loading...</span>
+    </div>
+
+    <!-- Gallery Grid Mockup -->
+    <div class="gallery-grid" id="details-gallery">
+      <!-- Injected via JS -->
+    </div>
+
+    <!-- Main Content Layout -->
+    <div class="details-grid">
+      
+      <!-- LEFT CONTENT COLUMN -->
+      <div>
+        <div class="details-content-box">
+          <div class="flex align-center justify-between flex-wrap gap-sm" style="margin-bottom: var(--space-md);">
+            <div id="details-rent-label" style="font-family: var(--font-display); font-size: 2rem; font-weight:700; color: var(--color-brand-brown);">
+              $0 <span style="font-size:1rem; font-family:var(--font-sans); color:var(--color-text-muted); font-weight:normal;">/ month</span>
+            </div>
+            <div class="flex gap-xs" id="details-badge-labels">
+              <!-- Badges go here -->
+            </div>
+          </div>
+
+          <h1 id="details-title" style="font-family: var(--font-sans); font-size: 1.8rem; font-weight: 800; line-height: 1.3; color: var(--color-text-near-black); margin-bottom: var(--space-md);">Loading Title...</h1>
+          
+          <div class="flex align-center gap-md flex-wrap" style="font-size:0.9rem; color:var(--color-text-muted); padding-bottom:var(--space-md); border-bottom:1px solid var(--color-border-soft); margin-bottom:var(--space-lg);">
+            <span style="display:flex; align-items:center; gap:4px;"><i data-lucide="map-pin" style="width:16px;"></i> <span id="details-address">Address</span></span>
+            <span>&bull;</span>
+            <span style="display:flex; align-items:center; gap:4px;"><i data-lucide="calendar" style="width:16px;"></i> Available from: <span id="details-movein" style="font-weight:600; color:var(--color-text-near-black);">Movein</span></span>
+          </div>
+
+          <!-- Description -->
+          <div style="margin-bottom: var(--space-xl);">
+            <h2 style="font-size: 1.25rem; font-family: var(--font-sans); font-weight: 700; margin-bottom: var(--space-sm);">Overview & Rules</h2>
+            <p id="details-description" style="font-size: 1rem; line-height: 1.6; color: var(--color-text-muted);"></p>
+          </div>
+
+          <!-- Roommate Match Profile (Diet, Hometown, Program) -->
+          <div style="margin-bottom: var(--space-xl); background-color: var(--color-bg-cream-1); border-radius: var(--border-radius-md); padding: var(--space-md); border: 1px solid var(--color-border-soft);">
+            <h2 style="font-size: 1.1rem; font-family: var(--font-sans); font-weight: 700; margin-bottom: 12px; display:flex; align-items:center; gap:6px;"><i data-lucide="sparkles" style="width:16px; color:var(--color-accent-gold);"></i> Roommate Compatibility</h2>
+            <div style="display:grid; grid-template-columns: repeat(2, 1fr); gap: 12px; font-size:0.9rem;">
+              <div>
+                <span style="color:var(--color-text-muted);">Gender Preference:</span>
+                <strong id="details-gender-pref" style="display:block; color:var(--color-text-near-black); margin-top:2px;">Female</strong>
+              </div>
+              <div>
+                <span style="color:var(--color-text-muted);">Dietary Habit:</span>
+                <strong id="details-diet-pref" style="display:block; color:var(--color-text-near-black); margin-top:2px;">Vegetarian</strong>
+              </div>
+              <div>
+                <span style="color:var(--color-text-muted);">Indian Home State:</span>
+                <strong id="details-hometown-pref" style="display:block; color:var(--color-text-near-black); margin-top:2px;">Mumbai, Maharashtra</strong>
+              </div>
+              <div>
+                <span style="color:var(--color-text-muted);">Course/Program:</span>
+                <strong id="details-program-pref" style="display:block; color:var(--color-text-near-black); margin-top:2px;">MSCS</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Lifestyle Tags -->
+          <div style="margin-bottom: var(--space-xl);">
+            <h2 style="font-size: 1.25rem; font-family: var(--font-sans); font-weight: 700; margin-bottom: var(--space-sm);">Lifestyle Preferences</h2>
+            <div class="pills-group" id="details-lifestyle-tags">
+              <!-- Tags injected -->
+            </div>
+          </div>
+
+          <!-- Amenities -->
+          <div>
+            <h2 style="font-size: 1.25rem; font-family: var(--font-sans); font-weight: 700; margin-bottom: var(--space-sm);">Amenities</h2>
+            <div class="amenities-list" id="details-amenities">
+              <!-- Amenities checklist -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT SIDEBAR PANEL -->
+      <aside>
+        <div class="sidebar-box">
+          <div class="flex align-center gap-md" style="margin-bottom: var(--space-md); border-bottom: 1px solid var(--color-border-soft); padding-bottom: var(--space-md);">
+            <img src="" alt="Host Avatar" class="profile-avatar-large" id="details-host-avatar" style="width:64px; height:64px; flex-shrink:0;">
+            <div>
+              <h3 style="font-family:var(--font-sans); font-size:1.15rem; font-weight:700; display:flex; align-items:center; gap:4px; color:var(--color-text-near-black);">
+                <span id="details-host-name">Host Name</span>
+                <i data-lucide="check-circle-2" id="details-host-verified" style="width:16px;height:16px;color:var(--color-success-green);fill:var(--color-success-green-light)"></i>
+              </h3>
+              <p style="font-size:0.8rem;" id="details-host-rating">4.8 ★ (6 reviews)</p>
+            </div>
+          </div>
+
+          <p style="font-size: 0.875rem; color: var(--color-text-muted); margin-bottom: var(--space-lg);" id="details-host-bio"></p>
+
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <a href="" class="btn btn-primary" style="width: 100%;" id="details-message-link">
+              <i data-lucide="message-square" style="width:16px;"></i> Message Host
+            </a>
+            <button class="btn btn-outline bookmark-btn" style="width: 100%;" id="details-bookmark-btn">
+              <i data-lucide="bookmark" style="width:16px;"></i> Bookmark Listing
+            </button>
+          </div>
+
+          <div style="margin-top:20px; text-align:center;">
+            <a href="" id="details-uni-guide-link" style="font-size:0.8rem; font-weight:700; color:var(--color-accent-gold); text-decoration:underline;">View Northeastern Campus Guide</a>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+
+    <!-- Similar Listings Grid -->
+    <div style="margin-top: var(--space-xxl);">
+      <h2 style="font-size: 1.75rem; margin-bottom: var(--space-lg);">Similar listings near campus</h2>
+      <div class="grid grid-3" id="details-similar-listings">
+        <!-- Injected -->
+      </div>
+    </div>
+
+  </main>
+
+  <div id="footer-root"></div>
+
+  <!-- Shared JS files -->
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/nav.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      const db = window.BrownbookData;
+      if (!db) return;
+
+      // Extract ID parameter from url
+      const params = new URLSearchParams(window.location.search);
+      const listingId = params.get("id") || "list-001";
+      const listing = db.listings.find(l => l.id === listingId) || db.listings[0];
+
+      const uni = db.universities.find(u => u.id === listing.uniId);
+      const area = db.neighborhoods.find(n => n.id === listing.neighborhoodId);
+
+      // Populate DOM Elements
+      document.getElementById("breadcrumb-area").textContent = area ? area.name : "Boston";
+      document.getElementById("breadcrumb-title").textContent = listing.title;
+
+      // Gallery Injections
+      const gallery = document.getElementById("details-gallery");
+      if (listing.images.length === 1) {
+        gallery.innerHTML = `<img src="${listing.images[0]}" alt="${listing.title}" class="gallery-main" style="grid-column: span 2;">`;
+      } else if (listing.images.length >= 2) {
+        gallery.innerHTML = `
+          <img src="${listing.images[0]}" alt="${listing.title}" class="gallery-main">
+          <div class="gallery-sub">
+            <img src="${listing.images[1]}" alt="Detail view 1">
+            <img src="${listing.images[2] || listing.images[0]}" alt="Detail view 2">
+          </div>
+        `;
+      }
+
+      // Title & Address details
+      document.getElementById("details-rent-label").innerHTML = `$${listing.rent} <span style="font-size:1rem; font-family:var(--font-sans); color:var(--color-text-muted); font-weight:normal;">/ month</span>`;
+      document.getElementById("details-title").textContent = listing.title;
+      document.getElementById("details-address").textContent = listing.address;
+      document.getElementById("details-movein").textContent = listing.moveInDate;
+      document.getElementById("details-description").textContent = listing.description;
+
+      // Compatibility profile
+      document.getElementById("details-gender-pref").textContent = listing.genderPref;
+      document.getElementById("details-diet-pref").textContent = listing.dietPref;
+      document.getElementById("details-hometown-pref").textContent = listing.hometownPref;
+      document.getElementById("details-program-pref").textContent = listing.programPref;
+
+      // Host widget
+      document.getElementById("details-host-avatar").src = listing.host.avatar;
+      document.getElementById("details-host-name").textContent = listing.host.name;
+      document.getElementById("details-host-rating").textContent = `${listing.host.rating} ★ (${listing.host.reviewsCount} reviews)`;
+      document.getElementById("details-host-bio").textContent = listing.host.bio;
+      document.getElementById("details-message-link").href = `chat.html?id=${listing.id}`;
+      document.getElementById("details-uni-guide-link").href = `university-details.html?id=${listing.uniId}`;
+      document.getElementById("details-uni-guide-link").textContent = `View ${uni ? uni.name : 'University'} Campus Guide`;
+
+      if (!listing.host.verified) {
+        document.getElementById("details-host-verified").style.display = "none";
+      }
+
+      // Badges
+      const badges = document.getElementById("details-badge-labels");
+      badges.innerHTML = `
+        <span class="badge ${listing.verifiedStatus === 'verified' ? 'badge-verified' : 'badge-primary'}">
+          ${listing.verifiedStatus === 'verified' ? '<i data-lucide="shield-check" style="width:12px;height:12px;display:inline;"></i> Verified Listing' : 'Verification Pending'}
+        </span>
+        <span class="badge badge-primary">${listing.roomType}</span>
+      `;
+
+      // Lifestyle Tags
+      const lifestyleTags = document.getElementById("details-lifestyle-tags");
+      lifestyleTags.innerHTML = listing.lifestyle.map(tag => `<span class="pill-label" style="cursor:default; background-color:var(--color-surface-white-hover);">${tag}</span>`).join("");
+
+      // Amenities List
+      const amenities = document.getElementById("details-amenities");
+      amenities.innerHTML = listing.amenities.map(am => `
+        <div class="amenity-item">
+          <i data-lucide="check" style="width:18px;height:18px;"></i>
+          <span>${am}</span>
+        </div>
+      `).join("");
+
+      // Render Similar Listings (filter by same campus, exclude current listing)
+      const similarContainer = document.getElementById("details-similar-listings");
+      const similar = db.listings.filter(l => l.uniId === listing.uniId && l.id !== listing.id).slice(0, 3);
+
+      if (similar.length === 0) {
+        similarContainer.innerHTML = `<p style="grid-column: span 3; text-align:center; color:var(--color-text-muted);">No other listings found close to campus.</p>`;
+      } else {
+        similarContainer.innerHTML = similar.map(sim => {
+          const simArea = db.neighborhoods.find(n => n.id === sim.neighborhoodId);
+          return `
+            <div class="uni-card" style="flex:auto;">
+              <img src="${sim.images[0]}" alt="${sim.title}" class="uni-card-img" style="height:140px;">
+              <div class="uni-card-content">
+                <h3 class="uni-card-title" style="font-size:1rem;"><a href="listing-details.html?id=${sim.id}">${sim.title}</a></h3>
+                <p style="font-size:0.8rem; color:var(--color-text-muted); margin-bottom:8px;"><i data-lucide="map-pin" style="width:12px;height:12px;display:inline;"></i> ${simArea ? simArea.name : 'Boston'}</p>
+                <div style="font-family:var(--font-display); font-weight:700; color:var(--color-brand-brown); font-size:1.15rem;">$${sim.rent}<span style="font-size:0.75rem; font-family:var(--font-sans); color:var(--color-text-muted); font-weight:normal;">/mo</span></div>
+                <a href="listing-details.html?id=${sim.id}" class="btn btn-outline" style="width:100%; margin-top:8px; font-size:0.75rem; padding:6px;">View Listing</a>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      // Re-trigger icon loading
+      if (typeof lucide !== "undefined") {
+        lucide.createIcons();
+      }
+    });
+  </script>
+</body>
+</html>

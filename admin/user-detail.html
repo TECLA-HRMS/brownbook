@@ -1,0 +1,48 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Audit Details - Admin Panel</title>
+  <link rel="stylesheet" href="../assets/css/variables.css">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div class="admin-layout">
+    <div id="admin-sidebar-root"></div>
+    <main class="admin-main">
+      <div id="admin-topbar-root"></div>
+      <div class="admin-content" style="max-width:800px;">
+        <h1 style="margin-bottom:16px;">Student Auditing Profile</h1>
+        <div class="comp-section" style="background-color:white; border-color:var(--color-border-soft);">
+          <div class="flex justify-between align-center" style="border-bottom:1px solid var(--color-border-soft); padding-bottom:16px; margin-bottom:20px;">
+            <div class="flex align-center gap-md">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80" alt="Student" style="width:56px; height:56px; border-radius:50%; object-fit:cover;">
+              <div>
+                <h3 style="font-family:var(--font-sans); font-size:1.25rem; font-weight:700; color:var(--color-text-near-black);" id="u-name">Sandeep Nair</h3>
+                <p style="font-size:0.85rem; color:var(--color-text-muted);" id="u-uni">MIT &bull; PhD Scholar</p>
+              </div>
+            </div>
+            <span class="status-pill status-pending" id="admin-status-badge">Pending</span>
+          </div>
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px; margin-bottom:24px;">
+            <div>
+              <span style="font-size:0.8rem; color:var(--color-text-muted);">Verified Email</span>
+              <p style="font-weight:600; margin-top:2px;" id="u-email">s.nair@mit.edu</p>
+            </div>
+          </div>
+          <div style="display:flex; justify-content:flex-end; gap:8px;">
+            <button class="btn btn-outline" style="border-color:var(--color-danger); color:var(--color-danger);" onclick="if(window.showToast) window.showToast('Student verification flagged!', 'error');">Flag / Deny</button>
+            <button class="btn btn-primary" id="admin-verify-btn">Approve & Verify Account</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/admin.js"></script>
+</body>
+</html>

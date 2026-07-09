@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Find Student Housing & Roommates - Brownbook Housing</title>
+  <!-- CSS Design System -->
+  <link rel="stylesheet" href="../assets/css/variables.css">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/frontend.css">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body id="find-a-place-page">
+  <div id="header-root"></div>
+
+  <div class="search-container">
+    
+    <!-- LEFT SIDEBAR FILTER PANEL -->
+    <aside class="filter-panel">
+      <div class="flex align-center justify-between" style="margin-bottom:var(--space-md);">
+        <h2 style="font-size:1.25rem; font-family:var(--font-sans); font-weight:700;">Filters</h2>
+        <button class="btn btn-ghost" style="padding:0; font-size:0.85rem;" onclick="resetAllFilters()">Reset All</button>
+      </div>
+
+      <!-- Search Keyword -->
+      <div class="filter-section">
+        <label class="filter-title" for="search-query">Search Keyword</label>
+        <div style="position:relative;">
+          <input type="text" id="search-query" class="form-control filter-input" placeholder="e.g. laundry, furnished..." style="padding-left: 36px; padding-top: 8px; padding-bottom: 8px;">
+          <i data-lucide="search" style="position:absolute; left:10px; top:11px; width:16px; color:var(--color-text-muted);"></i>
+        </div>
+      </div>
+
+      <!-- University Selection -->
+      <div class="filter-section">
+        <label class="filter-title" for="filter-uni">University</label>
+        <select id="filter-uni" class="form-control filter-input">
+          <option value="all">All Campuses</option>
+          <option value="neu">Northeastern University</option>
+          <option value="bu">Boston University</option>
+          <option value="harvard">Harvard University</option>
+          <option value="mit">MIT</option>
+          <option value="nyu">New York University</option>
+        </select>
+      </div>
+
+      <!-- Neighborhood/Area Selection -->
+      <div class="filter-section">
+        <label class="filter-title" for="filter-area">Neighborhood</label>
+        <select id="filter-area" class="form-control filter-input">
+          <option value="all">All Areas</option>
+          <option value="fenway">Fenway-Kenmore</option>
+          <option value="mission-hill">Mission Hill</option>
+          <option value="back-bay">Back Bay</option>
+          <option value="allston">Allston-Brighton</option>
+          <option value="cambridgeport">Cambridgeport</option>
+        </select>
+      </div>
+
+      <!-- Listing Type -->
+      <div class="filter-section">
+        <label class="filter-title" for="filter-type">Listing Type</label>
+        <select id="filter-type" class="form-control filter-input">
+          <option value="all">All Listings</option>
+          <option value="room">Rooms Available</option>
+          <option value="roommate">Roommates seeking Rooms</option>
+          <option value="lease">Lease Transfers / Together</option>
+        </select>
+      </div>
+
+      <!-- Rent range slider -->
+      <div class="filter-section">
+        <div class="flex justify-between align-center">
+          <label class="filter-title" style="margin-bottom:0;">Max Rent Budget</label>
+          <span style="font-weight:700; color:var(--color-brand-brown); font-size:0.9rem;">$<span id="rent-value">4000</span></span>
+        </div>
+        <div class="range-slider">
+          <input type="range" id="filter-rent" min="500" max="4000" step="50" value="4000">
+        </div>
+        <div class="range-values">
+          <span>$500</span>
+          <span>$4,000</span>
+        </div>
+      </div>
+
+      <!-- Gender preference -->
+      <div class="filter-section">
+        <label class="filter-title">Gender Preference</label>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <label class="custom-choice">
+            <input type="radio" name="filter-gender" id="gender-all" value="all" checked>
+            <div class="choice-indicator"></div>
+            <span>No preference</span>
+          </label>
+          <label class="custom-choice">
+            <input type="radio" name="filter-gender" id="gender-male" value="Male">
+            <div class="choice-indicator"></div>
+            <span>Male</span>
+          </label>
+          <label class="custom-choice">
+            <input type="radio" name="filter-gender" id="gender-female" value="Female">
+            <div class="choice-indicator"></div>
+            <span>Female</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Dietary Habits -->
+      <div class="filter-section">
+        <label class="filter-title">Dietary Habits</label>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <label class="custom-choice">
+            <input type="radio" name="filter-diet" id="diet-all" value="all" checked>
+            <div class="choice-indicator"></div>
+            <span>Any Diet</span>
+          </label>
+          <label class="custom-choice">
+            <input type="radio" name="filter-diet" id="diet-veg" value="Vegetarian">
+            <div class="choice-indicator"></div>
+            <span>Vegetarian Only</span>
+          </label>
+          <label class="custom-choice">
+            <input type="radio" name="filter-diet" id="diet-nonveg" value="Non-Vegetarian">
+            <div class="choice-indicator"></div>
+            <span>Non-Vegetarian Ok</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Hometown State -->
+      <div class="filter-section">
+        <label class="filter-title" for="filter-hometown">Hometown State (India)</label>
+        <input type="text" id="filter-hometown" class="form-control filter-input" placeholder="e.g. Maharashtra, Telangana...">
+      </div>
+
+      <!-- Academic Program -->
+      <div class="filter-section">
+        <label class="filter-title" for="filter-program">Academic Program</label>
+        <input type="text" id="filter-program" class="form-control filter-input" placeholder="e.g. MSCS, MBA...">
+      </div>
+
+      <!-- Lifestyle Pills -->
+      <div class="filter-section">
+        <label class="filter-title">Lifestyle Tags</label>
+        <div class="pills-group">
+          <input type="checkbox" id="life-smoke" class="pill-checkbox filter-input" value="No Smoking">
+          <label for="life-smoke" class="pill-label">No Smoking</label>
+
+          <input type="checkbox" id="life-alcohol" class="pill-checkbox filter-input" value="No Alcohol">
+          <label for="life-alcohol" class="pill-label">No Alcohol</label>
+
+          <input type="checkbox" id="life-study" class="pill-checkbox filter-input" value="Study Focused">
+          <label for="life-study" class="pill-label">Study Focused</label>
+
+          <input type="checkbox" id="life-early" class="pill-checkbox filter-input" value="Early Bird">
+          <label for="life-early" class="pill-label">Early Bird</label>
+
+          <input type="checkbox" id="life-coder" class="pill-checkbox filter-input" value="Late Night Coder">
+          <label for="life-coder" class="pill-label">Late Night Coder</label>
+
+          <input type="checkbox" id="life-cooking" class="pill-checkbox filter-input" value="Cozy Cooking">
+          <label for="life-cooking" class="pill-label">Cozy Cooking</label>
+        </div>
+      </div>
+    </aside>
+
+    <!-- RIGHT/CENTER PANELS (RESULTS & MAP) -->
+    <div class="results-pane">
+      <div class="results-header">
+        <h1 style="font-size:1.3rem; font-family:var(--font-sans); font-weight:800; color:var(--color-brand-brown);">Real listings. Real students.</h1>
+        <button class="btn btn-outline" id="mobile-map-toggle" style="padding: 6px 12px; font-size:0.8rem; display:inline-flex; align-items:center; gap:4px;">
+          <i data-lucide="map" style="width:14px;"></i> Toggle Map
+        </button>
+      </div>
+
+      <div class="results-body">
+        <!-- SCROLLABLE LIST OF CARDS -->
+        <div class="results-scrollable" id="listings-list-container">
+          <!-- Dynamic rendering from filters.js -->
+        </div>
+
+        <!-- MOCK MAP CONTAINER -->
+        <div class="map-pane" id="map-pane-el">
+          <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=1000&q=80" alt="Mock styled map layout" class="map-mockup-img">
+          
+          <!-- Overlay pins rendered here -->
+          <div id="map-pins-container" style="position:absolute; top:0; left:0; width:100%; height:100%;">
+            <!-- Dynamic map pins from filters.js -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Shared JS files -->
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/nav.js"></script>
+  <script src="../assets/js/filters.js"></script>
+
+  <script>
+    // Handle URL parameters for filters pre-population
+    document.addEventListener("DOMContentLoaded", function() {
+      const params = new URLSearchParams(window.location.search);
+      const uniParam = params.get("uni");
+      if (uniParam) {
+        const select = document.getElementById("filter-uni");
+        if (select) {
+          select.value = uniParam;
+          // Trigger change event to filter listings
+          select.dispatchEvent(new Event("change"));
+        }
+      }
+
+      // Mobile Map toggle button logic
+      const mapBtn = document.getElementById("mobile-map-toggle");
+      const mapPane = document.getElementById("map-pane-el");
+      if (mapBtn && mapPane) {
+        mapBtn.addEventListener("click", function() {
+          mapPane.classList.toggle("active-view");
+          if (mapPane.classList.contains("active-view")) {
+            mapPane.style.display = "block";
+            mapPane.style.width = "100%";
+            mapPane.style.zIndex = "10";
+          } else {
+            mapPane.style.display = "";
+            mapPane.style.width = "";
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

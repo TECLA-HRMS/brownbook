@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chat Messages - Brownbook Housing</title>
+  <!-- CSS Design System -->
+  <link rel="stylesheet" href="../assets/css/variables.css">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/frontend.css">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div id="header-root"></div>
+
+  <main class="container section">
+    
+    <div class="chat-container">
+      
+      <!-- CHAT SIDEBAR (CHAT LIST) -->
+      <aside class="chat-sidebar">
+        <div class="chat-sidebar-header">
+          <h2 style="font-size:1.15rem; font-family:var(--font-sans); font-weight:700;">Conversations</h2>
+        </div>
+        <div class="chat-list" id="chat-threads-list">
+          <!-- Dynamic chat items from data.js -->
+        </div>
+      </aside>
+
+      <!-- ACTIVE CHAT PANEL -->
+      <div class="chat-body-pane">
+        <div class="chat-pane-header">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <img src="" alt="Active Chat Avatar" id="active-chat-avatar" class="listing-card-avatar" style="width:40px; height:40px;">
+            <div>
+              <h3 style="font-family:var(--font-sans); font-size:1rem; font-weight:700; color:var(--color-text-near-black); margin-bottom:2px;" id="active-chat-name">Host Name</h3>
+              <p style="font-size:0.75rem; color:var(--color-text-muted);" id="active-chat-subtext">Northeastern University</p>
+            </div>
+          </div>
+          <a href="" class="btn btn-outline" style="padding: 6px 12px; font-size: 0.8rem; border-radius: var(--border-radius-sm);" id="active-chat-listing-link">
+            <i data-lucide="external-link" style="width:14px;"></i> View Listing
+          </a>
+        </div>
+
+        <!-- Scrollable Messages Area -->
+        <div class="chat-messages-area" id="chat-messages-box">
+          <!-- Messages will append here -->
+        </div>
+
+        <!-- Chat Input Bar -->
+        <form class="chat-input-area" id="chat-send-form">
+          <input type="text" class="form-control" placeholder="Type your message here..." id="chat-input-field" required>
+          <button type="submit" class="btn btn-primary" style="padding: 10px 16px;"><i data-lucide="send"></i></button>
+        </form>
+      </div>
+
+    </div>
+
+  </main>
+
+  <div id="footer-root"></div>
+
+  <!-- Shared JS files -->
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/nav.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      const db = window.BrownbookData;
+      if (!db) return;
+
+      const threadsList = document.getElementById("chat-threads-list");
+      const messagesBox = document.getElementById("chat-messages-box");
+      
+      const avatarEl = document.getElementById("active-chat-avatar");
+      const nameEl = document.getElementById("active-chat-name");
+      const subtextEl = document.getElementById("active-chat-subtext");
+      const listingLinkEl = document.getElementById("active-chat-listing-link");
+
+      let activeThreadId = "chat-001";
+
+      // Read active thread from URL parameter if exists
+      const params = new URLSearchParams(window.location.search);
+      const listId = params.get("id");
+      if (listId) {
+        const thread = db.chats.find(c => c.listingId === listId);
+        if (thread) {
+          activeThreadId = thread.id;
+        } else {
+          // If no thread exists for this listing, let's create a mock one on the fly!
+          const listing = db.listings.find(l => l.id === listId);
+          if (listing) {
+            const newThread = {
+              id: `chat-${Date.now()}`,
+              listingId: listing.id,
+              listingTitle: listing.title,
+              hostName: listing.host.name,
+              hostAvatar: listing.host.avatar,
+              unread: false,
+              messages: [
+                { sender: "user", text: `Hello ${listing.host.name}, I am very interested in your listing: "${listing.title}". Is it still open?`, time: "Just now" }
+              ]
+            };
+            db.chats.push(newThread);
+            activeThreadId = newThread.id;
+          }
+        }
+      }
+
+      // Render Threads list
+      function renderThreads() {
+        threadsList.innerHTML = db.chats.map(chat => `
+          <div class="chat-list-item ${chat.id === activeThreadId ? 'active' : ''}" data-thread-id="${chat.id}">
+            <img src="${chat.hostAvatar}" alt="${chat.hostName}" class="listing-card-avatar" style="width:40px; height:40px;">
+            <div class="chat-item-details">
+              <div class="chat-item-header">
+                <span class="chat-item-name">${chat.hostName}</span>
+                <span class="chat-item-time">${chat.messages[chat.messages.length - 1].time}</span>
+              </div>
+              <div class="chat-item-preview">${chat.messages[chat.messages.length - 1].text}</div>
+            </div>
+          </div>
+        `).join("");
+
+        // Add thread click listeners
+        const items = threadsList.querySelectorAll(".chat-list-item");
+        items.forEach(item => {
+          item.addEventListener("click", function() {
+            activeThreadId = item.getAttribute("data-thread-id");
+            renderActiveThread();
+            renderThreads(); // Redraw to update active highlighting
+          });
+        });
+      }
+
+      // Render messages of selected active thread
+      function renderActiveThread() {
+        const chat = db.chats.find(c => c.id === activeThreadId);
+        if (!chat) return;
+
+        // Header info
+        avatarEl.src = chat.hostAvatar;
+        nameEl.textContent = chat.hostName;
+        subtextEl.textContent = chat.listingTitle;
+        listingLinkEl.href = `listing-details.html?id=${chat.listingId}`;
+
+        // Messages Box
+        messagesBox.innerHTML = chat.messages.map(msg => `
+          <div class="message-bubble ${msg.sender === 'user' ? 'message-sent' : 'message-received'}">
+            <div>${msg.text}</div>
+            <span class="message-time">${msg.time}</span>
+          </div>
+        `).join("");
+
+        // Auto-scroll to bottom of messages
+        messagesBox.scrollTop = messagesBox.scrollHeight;
+      }
+
+      // Initialize
+      renderThreads();
+      renderActiveThread();
+
+      // Message submission logic
+      const sendForm = document.getElementById("chat-send-form");
+      const inputField = document.getElementById("chat-input-field");
+      
+      if (sendForm && inputField) {
+        sendForm.addEventListener("submit", function(e) {
+          e.preventDefault();
+          const text = inputField.value.trim();
+          if (!text) return;
+
+          const chat = db.chats.find(c => c.id === activeThreadId);
+          if (!chat) return;
+
+          // Push user message
+          chat.messages.push({
+            sender: "user",
+            text: text,
+            time: "Just now"
+          });
+
+          // Reset inputs and redraw active window
+          inputField.value = "";
+          renderActiveThread();
+          renderThreads();
+
+          // Mock Auto-Reply simulation after 1 second
+          setTimeout(() => {
+            chat.messages.push({
+              sender: "host",
+              text: `Thanks for reaching out! This is a mock automated response. I'd love to chat more on Zoom later today. Let me know what time works!`,
+              time: "Just now"
+            });
+            renderActiveThread();
+            renderThreads();
+            if (window.showToast) {
+              window.showToast(`New reply received from ${chat.hostName}!`, "info");
+            }
+          }, 1500);
+
+        });
+      }
+    });
+  </script>
+</body>
+</html>

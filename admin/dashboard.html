@@ -1,0 +1,73 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - Brownbook Housing</title>
+  <link rel="stylesheet" href="../assets/css/variables.css">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div class="admin-layout">
+    <div id="admin-sidebar-root"></div>
+    <main class="admin-main">
+      <div id="admin-topbar-root"></div>
+      <div class="admin-content">
+        <h1 style="margin-bottom:var(--space-md);">System Overview</h1>
+        <div class="admin-stats-grid">
+          <div class="stat-widget">
+            <div>
+              <div class="stat-label">Total Users</div>
+              <div class="stat-number">482</div>
+            </div>
+            <div class="stat-icon"><i data-lucide="users"></i></div>
+          </div>
+          <div class="stat-widget">
+            <div>
+              <div class="stat-label">Active Listings</div>
+              <div class="stat-number">84</div>
+            </div>
+            <div class="stat-icon"><i data-lucide="home"></i></div>
+          </div>
+          <div class="stat-widget">
+            <div>
+              <div class="stat-label">Verified Ratio</div>
+              <div class="stat-number">92%</div>
+            </div>
+            <div class="stat-icon"><i data-lucide="shield-check"></i></div>
+          </div>
+          <div class="stat-widget">
+            <div>
+              <div class="stat-label">Universities</div>
+              <div class="stat-number">5</div>
+            </div>
+            <div class="stat-icon"><i data-lucide="graduation-cap"></i></div>
+          </div>
+        </div>
+        <div class="grid grid-2">
+          <div class="comp-section" style="background-color:white; border-color:var(--color-border-soft);">
+            <h2 style="font-family:var(--font-sans); font-size:1.1rem; font-weight:700; margin-bottom:16px;">Audit Activity Log</h2>
+            <ul class="activity-stream" id="activity-logs-list"></ul>
+          </div>
+          <div class="comp-section" style="background-color:white; border-color:var(--color-border-soft);">
+            <h2 style="font-family:var(--font-sans); font-size:1.1rem; font-weight:700; margin-bottom:16px;">Quick Actions Check</h2>
+            <div style="display:flex; flex-direction:column; gap:12px;">
+              <a href="users-all.html" class="btn btn-outline" style="text-align:left; justify-content:flex-start;"><i data-lucide="shield-alert"></i> Review Student Verifications (2 pending)</a>
+              <a href="listings-all.html" class="btn btn-outline" style="text-align:left; justify-content:flex-start;"><i data-lucide="alert-triangle"></i> Reported Content Queue (1 reported)</a>
+              <a href="university-form.html" class="btn btn-primary" style="text-align:left; justify-content:flex-start;"><i data-lucide="plus"></i> Add New University Guide</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/admin.js"></script>
+</body>
+</html>

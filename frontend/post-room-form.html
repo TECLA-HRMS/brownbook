@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Post a Room Available - Brownbook Housing</title>
+  <!-- CSS Design System -->
+  <link rel="stylesheet" href="../assets/css/variables.css">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/frontend.css">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div id="header-root"></div>
+
+  <main class="container section" style="max-width: 800px;">
+    
+    <div class="breadcrumbs">
+      <a href="index.html">Home</a>
+      <span class="separator"></span>
+      <a href="post-a-place.html">Post a Place</a>
+      <span class="separator"></span>
+      <span>Post a Room</span>
+    </div>
+
+    <div style="margin-bottom: var(--space-xl);">
+      <h1>Post a <span class="brand-accent-italic">room available</span></h1>
+      <p style="margin-top:8px;">Fill in details about your apartment room. Your verified .edu status will automatically attach a verification seal.</p>
+    </div>
+
+    <form id="post-room-form" class="comp-section" style="border-color:var(--color-border-soft);">
+      
+      <!-- Basic Details -->
+      <h3 style="font-family:var(--font-sans); font-size:1.1rem; font-weight:700; margin-bottom:var(--space-md); border-bottom:1px solid var(--color-border-soft); padding-bottom:4px; color:var(--color-brand-brown);">1. Apartment Details</h3>
+      
+      <div style="display:grid; grid-template-columns: 1fr; gap:16px; margin-bottom: 24px;">
+        <div class="form-group">
+          <label class="form-label" for="room-title">Listing Title</label>
+          <input type="text" id="room-title" class="form-control" placeholder="e.g. Spacious Private Bedroom in 3-BHK Mission Hill" required>
+        </div>
+        
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px;">
+          <div class="form-group">
+            <label class="form-label" for="room-rent">Monthly Rent (USD)</label>
+            <input type="number" id="room-rent" class="form-control" placeholder="e.g. 1100" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="room-type">Room Type</label>
+            <select id="room-type" class="form-control" required>
+              <option value="Private Room">Private Room</option>
+              <option value="Shared Room">Shared Room</option>
+              <option value="Entire Unit">Entire Unit</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px;">
+          <div class="form-group">
+            <label class="form-label" for="room-uni">Nearest University</label>
+            <select id="room-uni" class="form-control" required>
+              <option value="neu">Northeastern University</option>
+              <option value="bu">Boston University</option>
+              <option value="harvard">Harvard University</option>
+              <option value="mit">MIT</option>
+              <option value="nyu">New York University</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="room-area">Neighborhood Area</label>
+            <select id="room-area" class="form-control" required>
+              <option value="fenway">Fenway-Kenmore</option>
+              <option value="mission-hill">Mission Hill</option>
+              <option value="back-bay">Back Bay</option>
+              <option value="allston">Allston-Brighton</option>
+              <option value="cambridgeport">Cambridgeport</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px;">
+          <div class="form-group">
+            <label class="form-label" for="room-address">Street Address</label>
+            <input type="text" id="room-address" class="form-control" placeholder="e.g. 115 Calumet St, Boston, MA" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="room-movein">Available Move-In Date</label>
+            <input type="date" id="room-movein" class="form-control" required>
+          </div>
+        </div>
+      </div>
+
+      <!-- Roommate Preferences -->
+      <h3 style="font-family:var(--font-sans); font-size:1.1rem; font-weight:700; margin-bottom:var(--space-md); border-bottom:1px solid var(--color-border-soft); padding-bottom:4px; color:var(--color-brand-brown);">2. Roommate Compatibility Preferences</h3>
+      
+      <div style="display:grid; grid-template-columns: 1fr; gap:16px; margin-bottom: 24px;">
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px;">
+          <div class="form-group">
+            <label class="form-label">Gender Restriction</label>
+            <div style="display:flex; gap:16px; margin-top:8px;">
+              <label class="custom-choice">
+                <input type="radio" name="room-gender" value="Male" checked>
+                <div class="choice-indicator"></div>
+                <span>Male</span>
+              </label>
+              <label class="custom-choice">
+                <input type="radio" name="room-gender" value="Female">
+                <div class="choice-indicator"></div>
+                <span>Female</span>
+              </label>
+              <label class="custom-choice">
+                <input type="radio" name="room-gender" value="Any">
+                <div class="choice-indicator"></div>
+                <span>Any</span>
+              </label>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Dietary Rule</label>
+            <div style="display:flex; gap:16px; margin-top:8px;">
+              <label class="custom-choice">
+                <input type="radio" name="room-diet" value="Vegetarian" checked>
+                <div class="choice-indicator"></div>
+                <span>Veg Only</span>
+              </label>
+              <label class="custom-choice">
+                <input type="radio" name="room-diet" value="Non-Vegetarian">
+                <div class="choice-indicator"></div>
+                <span>Non-Veg Ok</span>
+              </label>
+              <label class="custom-choice">
+                <input type="radio" name="room-diet" value="Any">
+                <div class="choice-indicator"></div>
+                <span>Any Diet</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px;">
+          <div class="form-group">
+            <label class="form-label" for="room-hometown">Target Indian Hometown State</label>
+            <input type="text" id="room-hometown" class="form-control" placeholder="e.g. Maharashtra, Telangana, Delhi (Optional)">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="room-program">Target Academic Course/Program</label>
+            <input type="text" id="room-program" class="form-control" placeholder="e.g. MSCS, MSIS, MBA (Optional)">
+          </div>
+        </div>
+
+        <!-- Lifestyle Checklist -->
+        <div class="form-group">
+          <label class="form-label">Lifestyle Rules & Preferences (Select all that apply)</label>
+          <div class="pills-group" style="margin-top:8px;">
+            <input type="checkbox" id="chk-smoke" class="pill-checkbox room-lifestyle" value="No Smoking" checked>
+            <label for="chk-smoke" class="pill-label">No Smoking</label>
+
+            <input type="checkbox" id="chk-alcohol" class="pill-checkbox room-lifestyle" value="No Alcohol">
+            <label for="chk-alcohol" class="pill-label">No Alcohol</label>
+
+            <input type="checkbox" id="chk-study" class="pill-checkbox room-lifestyle" value="Study Focused" checked>
+            <label for="chk-study" class="pill-label">Study Focused</label>
+
+            <input type="checkbox" id="chk-early" class="pill-checkbox room-lifestyle" value="Early Bird">
+            <label for="chk-early" class="pill-label">Early Bird</label>
+
+            <input type="checkbox" id="chk-coder" class="pill-checkbox room-lifestyle" value="Late Night Coder">
+            <label for="chk-coder" class="pill-label">Late Night Coder</label>
+
+            <input type="checkbox" id="chk-cook" class="pill-checkbox room-lifestyle" value="Cozy Cooking" checked>
+            <label for="chk-cook" class="pill-label">Cozy Cooking</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Description & Images -->
+      <h3 style="font-family:var(--font-sans); font-size:1.1rem; font-weight:700; margin-bottom:var(--space-md); border-bottom:1px solid var(--color-border-soft); padding-bottom:4px; color:var(--color-brand-brown);">3. Listing Description & Media</h3>
+      
+      <div style="display:grid; grid-template-columns: 1fr; gap:16px; margin-bottom: 24px;">
+        <div class="form-group">
+          <label class="form-label" for="room-desc">Write an Overview</label>
+          <textarea id="room-desc" class="form-control" rows="5" placeholder="Describe the room size, roommates, proximity to transit, kitchen sharing arrangements..." required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Photos of the Room</label>
+          <div class="file-dropzone" id="room-photos-drop">
+            <i data-lucide="image" style="width:32px; height:32px; color:var(--color-text-muted); margin-bottom:8px;"></i>
+            <p style="font-weight:600;">Click or drag room photos here</p>
+            <p style="font-size:0.8rem; color:var(--color-text-muted);">PNG or JPG, up to 10MB (Simulated upload)</p>
+          </div>
+          <div id="mock-upload-status" style="margin-top:8px; display:none; font-size:0.85rem; color:var(--color-success-green); font-weight:600; text-align:center;">
+            <i data-lucide="check-circle" style="width:14px; height:14px; display:inline-block; vertical-align:middle;"></i> 3 Mock photos uploaded successfully!
+          </div>
+        </div>
+      </div>
+
+      <!-- Submit buttons -->
+      <div style="display:flex; justify-content:flex-end; gap:12px; margin-top:24px;">
+        <a href="post-a-place.html" class="btn btn-ghost">Cancel</a>
+        <button type="submit" class="btn btn-primary">Go to Preview & Submit</button>
+      </div>
+
+    </form>
+  </main>
+
+  <div id="footer-root"></div>
+
+  <!-- Shared JS files -->
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/nav.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      // Mock photo upload handler
+      const dropzone = document.getElementById("room-photos-drop");
+      const uploadStatus = document.getElementById("mock-upload-status");
+      if (dropzone && uploadStatus) {
+        dropzone.addEventListener("click", function() {
+          uploadStatus.style.display = "block";
+          if (window.showToast) {
+            window.showToast("3 mock photos selected!", "info");
+          }
+        });
+      }
+
+      // Handle submit form storage
+      const form = document.getElementById("post-room-form");
+      if (form) {
+        form.addEventListener("submit", function(e) {
+          e.preventDefault();
+          
+          const title = document.getElementById("room-title").value;
+          const rent = document.getElementById("room-rent").value;
+          const type = document.getElementById("room-type").value;
+          const uni = document.getElementById("room-uni").value;
+          const area = document.getElementById("room-area").value;
+          const address = document.getElementById("room-address").value;
+          const movein = document.getElementById("room-movein").value;
+          
+          const gender = document.querySelector('input[name="room-gender"]:checked').value;
+          const diet = document.querySelector('input[name="room-diet"]:checked').value;
+          const hometown = document.getElementById("room-hometown").value || "Any State";
+          const program = document.getElementById("room-program").value || "Any Course";
+          const desc = document.getElementById("room-desc").value;
+          
+          // Get lifestyle tags
+          const lifestyleChecked = Array.from(document.querySelectorAll('.room-lifestyle:checked')).map(cb => cb.value);
+
+          // Build object
+          const newListing = {
+            title: title,
+            rent: rent,
+            type: "room",
+            roomType: type,
+            uniId: uni,
+            neighborhoodId: area,
+            address: address,
+            moveInDate: movein,
+            genderPref: gender,
+            dietPref: diet,
+            hometownPref: hometown,
+            programPref: program,
+            lifestyle: lifestyleChecked,
+            description: desc,
+            images: [
+              "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=800&q=80",
+              "https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?auto=format&fit=crop&w=800&q=80",
+              "https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=800&q=80"
+            ]
+          };
+
+          // Save in Session Storage
+          sessionStorage.setItem("draft_listing", JSON.stringify(newListing));
+          
+          // Redirect to Preview page
+          window.location.href = "post-preview.html";
+        });
+      }
+    });
+  </script>
+</body>
+</html>

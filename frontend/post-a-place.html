@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Post a Place - Select Listing Type - Brownbook Housing</title>
+  <!-- CSS Design System -->
+  <link rel="stylesheet" href="../assets/css/variables.css">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/frontend.css">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div id="header-root"></div>
+
+  <main class="container section" style="max-width: 800px;">
+    
+    <div style="text-align: center; margin-bottom: var(--space-xl);">
+      <h1 style="font-size: 2.5rem;">How would you like to <span class="brand-accent-italic">post</span>?</h1>
+      <p style="margin-top:8px;">Select the listing type that fits your current search. Scams are avoided through verification.</p>
+    </div>
+
+    <!-- Student Posting Options -->
+    <div style="margin-bottom: var(--space-xl);">
+      <h2 style="font-family: var(--font-sans); font-size:1.1rem; font-weight:700; color:var(--color-brand-brown); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:var(--space-md); text-align:center;">Students Options (Verified Account Required)</h2>
+      
+      <div class="grid grid-3">
+        <!-- Option 1: Room available -->
+        <div class="testimonial-card" style="display:flex; flex-direction:column; justify-content:space-between; height:100%; border-color:var(--color-border-soft);">
+          <div>
+            <div style="width:40px; height:40px; background-color:rgba(92, 58, 33, 0.1); border-radius:50%; display:flex; align-items:center; justify-content:center; color:var(--color-brand-brown); margin-bottom:12px;">
+              <i data-lucide="door-open"></i>
+            </div>
+            <h3 style="font-family:var(--font-sans); font-size:1.1rem; font-weight:700; color:var(--color-text-near-black); margin-bottom:6px;">Room Available</h3>
+            <p style="font-size:0.85rem; margin-bottom:12px;">I have a spare room in my flat and am looking for an Indian roommate to take it over.</p>
+          </div>
+          <a href="post-room-form.html" class="btn btn-primary" style="width:100%; font-size:0.8rem; padding:8px;">Select Room</a>
+        </div>
+
+        <!-- Option 2: Looking for roommate -->
+        <div class="testimonial-card" style="display:flex; flex-direction:column; justify-content:space-between; height:100%; border-color:var(--color-border-soft);">
+          <div>
+            <div style="width:40px; height:40px; background-color:rgba(201, 154, 61, 0.1); border-radius:50%; display:flex; align-items:center; justify-content:center; color:var(--color-accent-gold); margin-bottom:12px;">
+              <i data-lucide="users"></i>
+            </div>
+            <h3 style="font-family:var(--font-sans); font-size:1.1rem; font-weight:700; color:var(--color-text-near-black); margin-bottom:6px;">Looking for Room</h3>
+            <p style="font-size:0.85rem; margin-bottom:12px;">I am moving to campus and need to find roommates to find and share a place with.</p>
+          </div>
+          <a href="post-roommate-form.html" class="btn btn-primary" style="width:100%; font-size:0.8rem; padding:8px;">Select Search</a>
+        </div>
+
+        <!-- Option 3: Lease Together -->
+        <div class="testimonial-card" style="display:flex; flex-direction:column; justify-content:space-between; height:100%; border-color:var(--color-border-soft);">
+          <div>
+            <div style="width:40px; height:40px; background-color:rgba(46, 125, 70, 0.1); border-radius:50%; display:flex; align-items:center; justify-content:center; color:var(--color-success-green); margin-bottom:12px;">
+              <i data-lucide="key"></i>
+            </div>
+            <h3 style="font-family:var(--font-sans); font-size:1.1rem; font-weight:700; color:var(--color-text-near-black); margin-bottom:6px;">Lease Together</h3>
+            <p style="font-size:0.85rem; margin-bottom:12px;">I have shortlisted an apartment and want to pool with students to sign a lease.</p>
+          </div>
+          <a href="post-lease-form.html" class="btn btn-primary" style="width:100%; font-size:0.8rem; padding:8px;">Select Lease</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Landlord / Non-student Options -->
+    <div style="border-top:1px solid var(--color-border-soft); padding-top:var(--space-xl);">
+      <h2 style="font-family: var(--font-sans); font-size:1.1rem; font-weight:700; color:var(--color-text-muted); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:var(--space-md); text-align:center;">General / Landlord Options</h2>
+      
+      <div style="max-width: 500px; margin: 0 auto;">
+        <div class="testimonial-card" style="display:flex; align-items:center; justify-content:space-between; gap:16px; border-color:var(--color-border-soft);">
+          <div style="display:flex; gap:12px; align-items:flex-start;">
+            <div style="width:40px; height:40px; background-color:rgba(36,26,18,0.08); border-radius:50%; display:flex; align-items:center; justify-content:center; color:var(--color-brand-brown); flex-shrink:0;">
+              <i data-lucide="building"></i>
+            </div>
+            <div>
+              <h3 style="font-family:var(--font-sans); font-size:1.1rem; font-weight:700; color:var(--color-text-near-black); margin-bottom:4px;">Landlord Listing</h3>
+              <p style="font-size:0.85rem;">I am a landlord, property owner, or broker listing a property for students.</p>
+            </div>
+          </div>
+          <a href="post-landlord-form.html" class="btn btn-outline" style="font-size:0.8rem; padding:8px 16px;">Post Property</a>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <div id="footer-root"></div>
+
+  <!-- Shared JS files -->
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/nav.js"></script>
+</body>
+</html>

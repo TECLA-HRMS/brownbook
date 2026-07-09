@@ -1,0 +1,63 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Students - Admin Panel</title>
+  <link rel="stylesheet" href="../assets/css/variables.css">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div class="admin-layout">
+    <div id="admin-sidebar-root"></div>
+    <main class="admin-main">
+      <div id="admin-topbar-root"></div>
+      <div class="admin-content">
+        <h1 style="margin-bottom:16px;">All Students Registered</h1>
+        <div class="table-responsive">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th data-sort="string">Name</th>
+                <th data-sort="string">University</th>
+                <th data-sort="string">Email</th>
+                <th>Status</th>
+                <th style="text-align:right;">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Riya Sharma</td>
+                <td>Northeastern</td>
+                <td>riya.s@northeastern.edu</td>
+                <td><span class="status-pill status-verified">Verified</span></td>
+                <td style="text-align:right;"><a href="user-detail.html?user=riya" class="btn btn-ghost" style="padding:4px 8px; font-size:0.8rem;"><i data-lucide="eye"></i> View</a></td>
+              </tr>
+              <tr>
+                <td>Siddharth Rao</td>
+                <td>Northeastern</td>
+                <td>siddharth.r@northeastern.edu</td>
+                <td><span class="status-pill status-verified">Verified</span></td>
+                <td style="text-align:right;"><a href="user-detail.html?user=siddharth" class="btn btn-ghost" style="padding:4px 8px; font-size:0.8rem;"><i data-lucide="eye"></i> View</a></td>
+              </tr>
+              <tr>
+                <td>Sandeep Nair</td>
+                <td>MIT</td>
+                <td>s.nair@mit.edu</td>
+                <td><span class="status-pill status-pending">Pending</span></td>
+                <td style="text-align:right;"><a href="user-detail.html?user=sandeep" class="btn btn-ghost" style="padding:4px 8px; font-size:0.8rem;"><i data-lucide="eye"></i> View</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/admin.js"></script>
+</body>
+</html>

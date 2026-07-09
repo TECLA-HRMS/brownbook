@@ -1,0 +1,31 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Fallback - Panel Not Found</title>
+  <link rel="stylesheet" href="../assets/css/variables.css">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div class="admin-layout">
+    <div id="admin-sidebar-root"></div>
+    <main class="admin-main">
+      <div id="admin-topbar-root"></div>
+      <div class="admin-content flex flex-col align-center justify-center" style="min-height:500px; text-align:center;">
+        <div style="width:56px; height:56px; background-color:#FFEBEE; color:var(--color-danger); border-radius:50%; display:flex; align-items:center; justify-content:center; margin-bottom:16px;">
+          <i data-lucide="shield-alert" style="width:32px; height:32px;"></i>
+        </div>
+        <h2>Admin Module Not Found</h2>
+        <p style="color:var(--color-text-muted); margin-bottom:16px; margin-top:6px;">This admin screen is currently unavailable or restrictions apply.</p>
+        <a href="dashboard.html" class="btn btn-primary" style="background-color:#241a12;">Return to Dashboard</a>
+      </div>
+    </main>
+  </div>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/admin.js"></script>
+</body>
+</html>

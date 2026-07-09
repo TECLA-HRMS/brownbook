@@ -1,0 +1,54 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Chat Inbox - Brownbook Housing</title>
+  <link rel="stylesheet" href="../assets/css/variables.css">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/frontend.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div id="header-root"></div>
+  <main class="container section">
+    <div class="chat-container">
+      <aside class="chat-sidebar" style="width:100%;">
+        <div class="chat-sidebar-header flex justify-between align-center">
+          <h2 style="font-size:1.25rem; font-family:var(--font-sans); font-weight:700;">My Inbox</h2>
+          <a href="message-requests.html" style="font-size:0.8rem; font-weight:600; color:var(--color-accent-gold); display:flex; align-items:center; gap:2px;">Requests <i data-lucide="chevron-right" style="width:14px;"></i></a>
+        </div>
+        <div class="chat-list" id="inbox-list"></div>
+      </aside>
+    </div>
+  </main>
+  <div id="footer-root"></div>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/nav.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      const db = window.BrownbookData;
+      const list = document.getElementById("inbox-list");
+      if (list && db) {
+        list.innerHTML = db.chats.map(chat => 
+          <a href="chat.html?id=" class="chat-list-item" style="text-decoration:none; display:flex;">
+            <img src="" alt="" class="listing-card-avatar" style="width:40px; height:40px;">
+            <div class="chat-item-details">
+              <div class="chat-item-header">
+                <span class="chat-item-name"></span>
+                <span class="chat-item-time"></span>
+              </div>
+              <div class="chat-item-preview"></div>
+            </div>
+          </a>
+        ).join("");
+        if (typeof lucide !== "undefined") lucide.createIcons();
+      }
+    });
+  </script>
+</body>
+</html>

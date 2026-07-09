@@ -1,0 +1,48 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login - Brownbook Control Panel</title>
+  <link rel="stylesheet" href="../assets/css/variables.css">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body style="background-color:#241a12; display:flex; align-items:center; justify-content:center; min-height:100vh;">
+  <div class="auth-card" style="border:none; box-shadow:var(--shadow-lg);">
+    <div class="auth-header">
+      <div class="auth-logo" style="color:var(--color-brand-brown);">Brownbook<span>Admin</span></div>
+      <p style="color:var(--color-text-muted);">Security checkpoint. Administrative accounts only.</p>
+    </div>
+    <form id="admin-login-form">
+      <div class="form-group">
+        <label class="form-label" for="ad-user">Admin Email</label>
+        <input type="email" id="ad-user" class="form-control" value="anand.mehta@brownbook.org" required>
+      </div>
+      <div class="form-group" style="margin-bottom:var(--space-lg);">
+        <label class="form-label" for="ad-pass">Passcode</label>
+        <input type="password" id="ad-pass" class="form-control" value="admin123" required>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%; background-color:#241a12;">Enter Control Board</button>
+    </form>
+    <div style="text-align:center; margin-top:16px;">
+      <a href="../frontend/index.html" style="font-size:0.8rem; color:var(--color-accent-gold); font-weight:600;"><i data-lucide="arrow-left" style="width:12px; display:inline-block; vertical-align:middle;"></i> Return to Public Site</a>
+    </div>
+  </div>
+  <script>
+    document.getElementById("admin-login-form").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const btn = this.querySelector('button[type="submit"]');
+      btn.classList.add("btn-loading");
+      setTimeout(() => {
+        btn.classList.remove("btn-loading");
+        window.location.href = "dashboard.html";
+      }, 800);
+    });
+  </script>
+</body>
+</html>

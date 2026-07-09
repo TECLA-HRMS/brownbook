@@ -1,0 +1,41 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neighborhood Form - Admin Panel</title>
+  <link rel="stylesheet" href="../assets/css/variables.css">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div class="admin-layout">
+    <div id="admin-sidebar-root"></div>
+    <main class="admin-main">
+      <div id="admin-topbar-root"></div>
+      <div class="admin-content" style="max-width:600px;">
+        <h1>Configure Neighborhood</h1>
+        <form class="comp-section" id="n-form">
+          <div class="form-group">
+            <label class="form-label">Neighborhood Name</label>
+            <input type="text" id="n-name" class="form-control" value="Fenway-Kenmore" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="n-safety">Safety Score (Dropdown Rating)</label>
+            <select id="n-safety" class="form-control">
+              <option value="5">5 Stars - Extremely Safe</option>
+              <option value="4" selected>4 Stars - Safe</option>
+              <option value="3">3 Stars - Watch</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+        </form>
+      </div>
+    </main>
+  </div>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/admin.js"></script>
+</body>
+</html>
